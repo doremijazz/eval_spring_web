@@ -81,7 +81,11 @@ package "Entities"{
         interface "CinemaRepository" as CinR
         interface "MovieRepository" as MR
         interface "ScreeningRepository" as SR
-        interface "ReservationRepository" as ResaR
+        interface "ReservationRepository" as ResaR{
+            findById(Long id) : Optional<Reservation>
+            findByUserUsername(String username) : Optional<Lis<Reservation>>
+            deleteById(Long id) : void
+        }
 
         UR ..> U
         CR ..> C
