@@ -89,7 +89,11 @@ package "Entities"{
             findByTitle(String title) : Optional<Movie>
             deleteByTitle(String title) : void
         }
-        interface "ScreeningRepository" as SR
+        interface "ScreeningRepository" as SR{
+            findByMovieTitle(String title) : Optional<List<Screening>>
+            findByMovieTitleAndCinameNAme(String title, String name) : Optional<List<Screening>>
+            deleteById(Long id) : void
+        }
         interface "ReservationRepository" as ResaR{
             findById(Long id) : Optional<Reservation>
             findByUserUsername(String username) : Optional<Lis<Reservation>>
