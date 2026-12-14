@@ -79,7 +79,10 @@ package "Entities"{
             deleteByName(String name) : void
         }
         interface "CinemaRepository" as CinR{
-
+            findByNameContains(String word) : Optional<Cinema>
+            findByCityName(String city_name) : Optional<List<Cinema>>
+            existByCityName(String city_name) : Boolean
+            deleteByName(String name) : void
         }
         interface "MovieRepository" as MR
         interface "ScreeningRepository" as SR
@@ -127,7 +130,15 @@ package "Entities"{
             + updateCinema(String name, Address address)
 
         }
-        class "MovieService" as MS
+        class "MovieService" as MS{
+            - movieRepository : MovieRepopsitory
+            + getMovieById(Long id) : Movie
+            + getMovieByTitle(String title) : Movie
+            + deleteIfExists(String title) : Boolean
+            + saceMovie(Movie movie) : Movie
+            + updateMovie(String title, String description, Integer duration) : Movie
+
+        }
         class "ScreeningService" as SS
         class "ReservationService" as ResaS{
             - reservationRepository : ReservationRepository
