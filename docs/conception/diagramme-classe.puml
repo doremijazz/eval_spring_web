@@ -1,7 +1,7 @@
 @startuml
 top to bottom direction
 skinparam linetype ortho
-skinparam classAttributeIconSize 0
+
 package "Entities"{
     class "User" as U {
         -id : Long
@@ -63,7 +63,14 @@ package "Entities"{
 }
 
     package "Dao"{
-        interface "UserRepository" as UR
+        interface "UserRepository" as UR{
+            findById(Long id) : Optional<User>
+            findByUsername(String username) : Optional<User>
+            findByRole(Role role) : List<User>
+            existByUsername(String username) : Boolean
+            deleteByUsername (String username) : void
+
+        }
         interface "CityRepository" as CR
         interface "CinemaRepository" as CinR
         interface "MovieRepository" as MR
@@ -89,7 +96,8 @@ package "Entities"{
             + saveUser(User user) : User
             + updateUser(String username, String newPAssword, Role newRome) : User
         }
-        class "CityService" as CS
+        class "CityService" as CS{
+        }
         class "CinemaService" as CinS
         class "MovieService" as MS
         class "ScreeningService" as SS
@@ -104,7 +112,14 @@ package "Entities"{
     }
 
     package "web"{
-        class "UserController" as UC
+        class "UserController" as UC{
+            - userService : UserService
+            + login(): String
+            + Register() : String
+            + RegisterUser(String username, String Password, String confirmPassword) : String
+
+
+        }
         class "CityController" as CC
         class "CinemaController" as CinC
         class "MovieController" as MC
