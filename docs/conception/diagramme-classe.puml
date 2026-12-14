@@ -97,6 +97,14 @@ package "Entities"{
             + updateUser(String username, String newPAssword, Role newRome) : User
         }
         class "CityService" as CS{
+            - cityRepository : CityRepository
+            + getallCities(): List<City>
+            + getCityById(Long id) : City
+            + getCityByPostal_code(String postalCode) : City
+            + getCityByNameContains(String word) : city
+            + deleteIfExists(String name) : Boolean
+            + saveCity(City city) : City
+            + updateCity(String name, String PostalCode)
         }
         class "CinemaService" as CinS
         class "MovieService" as MS
