@@ -79,7 +79,16 @@ package "Entities"{
     }
 
     package "Service"{
-        class "UserService" as US
+        class "UserService" as US{
+            - UserRepository : UserRepository
+            + getallUsers() :List<User>
+            + getUserById(Long id) : User
+            + getUserByUsername(String username) : User
+            + deleteIfExists(String username) : Boolean
+            + getUserssByRole(Role role) : List<USer>
+            + saveUser(User user) : User
+            + updateUser(String username, String newPAssword, Role newRome) : User
+        }
         class "CityService" as CS
         class "CinemaService" as CinS
         class "MovieService" as MS
