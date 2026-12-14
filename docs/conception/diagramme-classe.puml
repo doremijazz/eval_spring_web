@@ -78,7 +78,9 @@ package "Entities"{
             existByName(String name) : Boolean
             deleteByName(String name) : void
         }
-        interface "CinemaRepository" as CinR
+        interface "CinemaRepository" as CinR{
+
+        }
         interface "MovieRepository" as MR
         interface "ScreeningRepository" as SR
         interface "ReservationRepository" as ResaR{
@@ -116,7 +118,15 @@ package "Entities"{
             + saveCity(City city) : City
             + updateCity(String name, String PostalCode)
         }
-        class "CinemaService" as CinS
+        class "CinemaService" as CinS{ 
+            - cinemaRepository : CinemaRepository
+            +getCinemaNameContains (String word) : List<Cinema>
+            +getCinemasByCity (City city) : List<Cinema>
+            + deleteIfExists(String name) : Boolean
+            + saveCinema(Cinema cinema) : Cinema
+            + updateCinema(String name, Address address)
+
+        }
         class "MovieService" as MS
         class "ScreeningService" as SS
         class "ReservationService" as ResaS{
