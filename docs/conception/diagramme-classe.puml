@@ -143,7 +143,14 @@ package "Entities"{
             + updateMovie(String title, String description, Integer duration) : Movie
 
         }
-        class "ScreeningService" as SS
+        class "ScreeningService" as SS{
+            - screeningRepository : ScreeningRepository
+            + getScreeningByMovieTitle(String title) : List<Screening>
+            + getScreeningByMovieTitleAndCinemaName(String Title, String name) : List<Screening>
+            + deleteIfExists(Long id) : Boolean
+            + saveScreening(Screening screening) : Screnning
+            + upadteScreening(DateTime date_time, Movie movie, Cinema cinema)
+        }
         class "ReservationService" as ResaS{
             - reservationRepository : ReservationRepository
             + getReservationById (Long id) : Reservation
