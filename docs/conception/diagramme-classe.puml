@@ -1,0 +1,129 @@
+@startuml
+top to bottom direction
+skinparam linetype ortho
+skinparam classAttributeIconSize 0
+package "Entities"{
+    class "User" as U {
+        -id : Long
+        - username : String
+        - first_name : String
+        -last_name : String
+        - email : String
+        - password : String
+        - role : Role
+    }
+    enum "Role" as R {
+        - VISITOR
+        - USER
+        - ADMIN
+    }
+    class "City" as C {
+        -id : Long
+        - name : String
+        - postal_code : String
+    }
+    class "Cinema" as Cin {
+        -id : Long
+        - name : String
+        - address : Address
+    }
+    class "Address" as A {
+        -id : Long
+        - street : String
+        - city : City
+    }
+    class "Movie" as M {
+        -id : Long
+        - title : String
+        - description : String
+        - duration : Integer
+    }
+    class "Screening" as S {
+        -id : Long
+        - date_time : LocalDateTime
+        - movie : Movie
+        - cinema : Cinema
+    }
+
+    class "Reservation" as Resa {
+        -id : Long
+        - user : User
+        - screening : Screening
+        - number_of_seats : Integer
+    }
+
+    Cin ..> A
+    A "1"--"1..*" C
+    Cin "1..*"--"1" S
+    S "1"--"1..*" M
+    U ..> R
+    Resa "1"--"0..*" S
+    Resa "1"--"1..*" U
+
+}
+
+    package "Dao"{
+        interface "UserRepository" as UR
+        interface "CityRepository" as CR
+        interface "CinemaRepository" as CinR
+        interface "MovieRepository" as MR
+        interface "ScreeningRepository" as SR
+        interface "ReservationRepository" as ResaR
+
+        UR ..> U
+        CR ..> C
+        CinR ..> Cin
+        MR ..> M
+        SR ..> S
+        ResaR ..> Resa
+    }
+
+    package "Service"{
+        class "UserService" as US
+        class "CityService" as CS
+        class "CinemaService" as CinS
+        class "MovieService" as MS
+        class "ScreeningService" as SS
+        class "ReservationService" as ResaS
+
+        US --> UR
+        CS --> CR
+        CinS --> CinR
+        MS --> MR
+        SS --> SR
+        ResaS --> ResaR
+    }
+
+    package "web"{
+        class "UserController" as UC
+        class "CityController" as CC
+        class "CinemaController" as CinC
+        class "MovieController" as MC
+        class "ScreeningController" as SC
+        class "ReservationController" as ResaC
+
+        UC --> US
+        CC --> CS
+        CinC --> CinS
+        MC --> MS
+        SC --> SS
+        ResaC --> ResaS
+    }
+
+    package "View" {
+        class "UserView" as UV
+        class "CinemaView" as CV 
+        class "CityView" as CTV 
+        class "ScreeningView" as SV 
+        class "ReservationView" as RV
+        class "MovieView" as MV 
+        class "AdminView" as AV
+    }
+
+    UV --> UC
+    CV --> CinC
+    CTV -->CC
+    SV -->SC
+    MV --> MC
+    RV --> ResaC
+
