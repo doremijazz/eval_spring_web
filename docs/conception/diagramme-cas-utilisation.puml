@@ -1,0 +1,49 @@
+@startuml
+left to right direction
+
+actor "Visiteur" as Visiteur
+actor "Utilisateur" as Utilisateur
+actor "Administrateur" as Administrateur
+Administrateur -up-|> Utilisateur
+Utilisateur -up-|> Visiteur
+
+
+rectangle "Distopia" {
+    usecase "Afficher les informations" as UC1
+    usecase "Gérer ses réservations" as UC2
+    usecase "Gérer le parc" as UC3
+    usecase "Se connecter" as UC4 
+    usecase "créer un compte" as UC5
+
+    note right of UC1
+    * Afficher les cinémas d'une ville
+    * Afficher les cinéma par mots clés
+    * Afficher les films d'un cinéma
+    * Afficher les séances d'un film
+    end note
+
+    note right of UC2
+    * Ajouter une réservation
+    * Supprimer une réservation
+    * Consulter ses réservations
+    end note
+
+    note right of UC3
+    * Ajouter/supprimer/modifier une ville
+    * Ajouter/suprimer/modifier un cinéma
+    * Ajouter/suprimer/modifier un film
+    * Ajouter/suprimer/modifier une séance
+
+    end note
+
+}
+
+Visiteur -- UC1
+Visiteur -- UC5
+Utilisateur -- UC2
+Administrateur -- UC3
+
+
+UC2 --> UC4 : <<include>>
+UC3 --> UC4 : <<include>>
+@enduml
