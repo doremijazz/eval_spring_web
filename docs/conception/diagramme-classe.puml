@@ -84,7 +84,11 @@ package "Entities"{
             existByCityName(String city_name) : Boolean
             deleteByName(String name) : void
         }
-        interface "MovieRepository" as MR
+        interface "MovieRepository" as MR{
+            findById(Long id) : Optional<Movie>
+            findByTitle(String title) : Optional<Movie>
+            deleteByTitle(String title) : void
+        }
         interface "ScreeningRepository" as SR
         interface "ReservationRepository" as ResaR{
             findById(Long id) : Optional<Reservation>
