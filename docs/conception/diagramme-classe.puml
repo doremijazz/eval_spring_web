@@ -115,7 +115,15 @@ package "Entities"{
         class "CinemaService" as CinS
         class "MovieService" as MS
         class "ScreeningService" as SS
-        class "ReservationService" as ResaS
+        class "ReservationService" as ResaS{
+            - reservationRepository : ReservationRepository
+            + getReservationById (Long id) : Reservation
+            + getReservationsByUserUsername(String username) : List<Reservation>
+            + deleteIfExists (Long id) : Boolean
+            + saveReservation(Reservation reservation) : Reservation
+            + updateReservation(User user, Screening screening, Int number_of_seats) : Reservation
+
+        }
 
         US --> UR
         CS --> CR
