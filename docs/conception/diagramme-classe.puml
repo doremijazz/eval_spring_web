@@ -71,7 +71,13 @@ package "Entities"{
             deleteByUsername (String username) : void
 
         }
-        interface "CityRepository" as CR
+        interface "CityRepository" as CR{
+            findById(Long Id) : Optional<City>
+            findByNameContains(String word) : Optional<List<City>>
+            findByPostalCode(String postal_code) : Optional<City>
+            existByName(String name) : Boolean
+            deleteByName(String name) : void
+        }
         interface "CinemaRepository" as CinR
         interface "MovieRepository" as MR
         interface "ScreeningRepository" as SR
@@ -101,7 +107,7 @@ package "Entities"{
             + getallCities(): List<City>
             + getCityById(Long id) : City
             + getCityByPostal_code(String postalCode) : City
-            + getCityByNameContains(String word) : city
+            + getCityByNameContains(String word) : List<City>
             + deleteIfExists(String name) : Boolean
             + saveCity(City city) : City
             + updateCity(String name, String PostalCode)
