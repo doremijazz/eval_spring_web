@@ -25,7 +25,7 @@ public class CityService {
     }
 
     public Optional<City> getByPostalCode(String postal_code){
-        return cityRepository.findByPostal_code(postal_code);
+        return cityRepository.findByPostalCode(postal_code);
     }
 
     public Optional<List<City>> getCityByNameContains(String word){
