@@ -27,6 +27,7 @@ public class Cinema {
     @NotBlank @Size(min=1, max=50, message = "Le nom doit contenir entre 1 et 50" )
     private String name;
 
-    @OneToOne @JoinColumn(name = "adress_id")
+    @OneToOne
+    @JoinColumn(name = "address_id", nullable = false)
     private Address address;
 }
