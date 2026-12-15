@@ -1,0 +1,52 @@
+package fr.fms.SpringDistopiaMvc.business;
+
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+
+import fr.fms.SpringDistopiaMvc.dao.ScreeningRepository;
+import fr.fms.SpringDistopiaMvc.entities.Cinema;
+import fr.fms.SpringDistopiaMvc.entities.Movie;
+import fr.fms.SpringDistopiaMvc.entities.Screening;
+
+@Service
+public class ScreeningService {
+    private final ScreeningRepository screeningRepository;
+
+    public ScreeningService(ScreeningRepository screeningRepository){
+        this.screeningRepository = screeningRepository;
+    }
+
+    public Optional<List<Screening>> getScreeningByMovieTitle(String title){
+        return screeningRepository.findByMovieTitle(title);
+    }
+
+    public Optional<List<Screening>> getSCreeningByMovieTitleAndCinemaName(String title, String name){
+        return screeningRepository.findByMovieTitleAndCinemaName(title, name);
+    }
+
+    public Boolean deleteIfExists(Long id){
+        if (screeningRepository.existsById(id)){
+            screeningRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
+
+    public Screening saveScreening(Screening screening){
+        return screeningRepository.save(screening);
+    }
+
+    public Optional<Screening> updateScreening(Long id, LocalDateTime date_time, Movie movie, Cinema cinema){
+        Optional<Screening> screening = screeningRepository.findById(id);
+
+        return screening.map(existingscreening -> {
+            existingscreening.setDate_time(date_time);
+            existingscreening.setMovie(movie);
+            existingscreening.setCinema(cinema);
+            return screeningRepository.save(existingscreening);
+        });
+    }
+}
