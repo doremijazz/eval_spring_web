@@ -1,5 +1,6 @@
 package fr.fms.SpringDistopiaMvc.entities;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -30,7 +31,8 @@ public class Booking {
 
     @NotNull
     @Min(1)
-    private Integer number_of_seats;
+    @Column(name = "number_of_seats")
+    private Integer numberOfSeats;
 
 
 
