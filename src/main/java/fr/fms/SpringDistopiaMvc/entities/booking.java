@@ -32,9 +32,6 @@ public class Booking {
     @NotNull
     @Min(1)
     @Column(name = "number_of_seats")
-    private Integer numberOfSeats;
-
-
-
+    private int numberOfSeats;
 
 }

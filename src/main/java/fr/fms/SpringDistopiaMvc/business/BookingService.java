@@ -36,14 +36,18 @@ public class BookingService {
         return bookingRepository.save(booking);
     }
 
-    public Optional<Booking> updateBooking(Long id , User user, Screening screening, int number_of_seats){
-        Optional<Booking> booking = bookingRepository.findById(id);
+    public Optional<Booking> updateBooking(
+            Long id,
+            User user,
+            Screening screening,
+            int numberOfSeats) {
 
-        return booking.map(existingBooking -> {
-            existingBooking.setUser(user);
-            existingBooking.setScreening(screening);
-            existingBooking.setNumber_of_seats(number_of_seats);
-            return bookingRepository.save(existingBooking);
+        return bookingRepository.findById(id).map(booking -> {
+            booking.setUser(user);
+            booking.setScreening(screening);
+            booking.setNumberOfSeats(numberOfSeats);
+
+            return bookingRepository.save(booking);
         });
     }
 }
