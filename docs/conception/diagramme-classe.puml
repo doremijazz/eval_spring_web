@@ -1,4 +1,4 @@
-@startuml
+@startuml diagramme-classe
 top to bottom direction
 skinparam linetype ortho
 

@@ -15,11 +15,7 @@ import lombok.ToString;
 
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
-import jakarta.persistence.OneToOne;
-import jakarta.persistence.JoinColumn;
-
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Size;;
+import jakarta.persistence.JoinColumn;;
 
 /**
  * Screening
@@ -34,7 +30,8 @@ public class Screening {
     @NotNull
     private LocalDateTime date_time;
 
-    @OneToMany @JoinColumn(name = "movie_id")
+    @ManyToOne
+    @JoinColumn(name = "movie_id", nullable = false)
     private Movie movie;
 
     @ManyToOne @JoinColumn(name = "cinema_id")

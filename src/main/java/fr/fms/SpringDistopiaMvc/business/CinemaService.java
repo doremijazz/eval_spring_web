@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 
 import fr.fms.SpringDistopiaMvc.dao.CinemaRepository;
 import fr.fms.SpringDistopiaMvc.entities.Address;
-import fr.fms.SpringDistopiaMvc.entities.Booking;
 import fr.fms.SpringDistopiaMvc.entities.Cinema;
 
 @Service
