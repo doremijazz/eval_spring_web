@@ -37,6 +37,6 @@ public class Screening {
     @OneToMany @JoinColumn(name = "movie_id")
     private Movie movie;
 
-    @OneToOne @JoinColumn(name = "cinema_id")
+    @ManyToOne @JoinColumn(name = "cinema_id")
     private Cinema cinema;
 }

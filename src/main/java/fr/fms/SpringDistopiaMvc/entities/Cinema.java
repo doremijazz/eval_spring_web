@@ -11,7 +11,7 @@ import lombok.NoArgsConstructor;
 import lombok.ToString;
 
 import jakarta.persistence.JoinColumn;
-
+import jakarta.persistence.OneToOne;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 
@@ -27,6 +27,6 @@ public class Cinema {
     @NotBlank @Size(min=1, max=50, message = "Le nom doit contenir entre 1 et 50" )
     private String name;
 
-    @JoinColumn(name = "adress_id")
+    @OneToOne @JoinColumn(name = "adress_id")
     private Address address;
 }
