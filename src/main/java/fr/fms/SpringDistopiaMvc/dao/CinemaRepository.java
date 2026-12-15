@@ -9,8 +9,8 @@ import fr.fms.SpringDistopiaMvc.entities.Cinema;
 
 public interface CinemaRepository extends JpaRepository<Cinema, Long> {
     Optional<List<Cinema>> findByNameContains(String word);
-    Optional<List<Cinema>> findByCityName(String city_name);
-    Boolean existsByCityName(String city_name);
+    boolean existsByAddress_City_Name(String name);
+    List<Cinema> findByAddress_City_Name(String name);
     Boolean existsByName(String name);
     void deleteByName(String name);
 }
