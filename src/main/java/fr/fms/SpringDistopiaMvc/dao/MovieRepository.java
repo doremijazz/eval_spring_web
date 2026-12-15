@@ -9,6 +9,7 @@ import fr.fms.SpringDistopiaMvc.entities.Movie;
 public interface MovieRepository extends JpaRepository<Movie, Long> {
     Optional<Movie> findById(Long id);
     Optional<Movie> findByTitle(String titlte);
+    Boolean existsByTitle(String title)
     void deleteByTitle(String title);
     
 }
