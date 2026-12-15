@@ -25,7 +25,7 @@ public class Address {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank @Size(min = 20, max = 200, message ="Saisie le numéro de la rue et le nom de la rue vous avez entre 20 et 200 caractéres")
+    @NotBlank @Size(min = 3, max = 200, message ="Saisie le numéro de la rue et le nom de la rue vous avez entre 20 et 200 caractéres")
     private String street;
 
     @ManyToOne @JoinColumn(name = "city_id")
