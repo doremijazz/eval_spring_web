@@ -33,7 +33,7 @@ public class CityService {
     }
 
     public Boolean deleteIfExists(String name){
-        if (cityRepository.existByName(name)){
+        if (cityRepository.existsByName(name)){
             cityRepository.DeleteByName(name);
             return true;
         }
