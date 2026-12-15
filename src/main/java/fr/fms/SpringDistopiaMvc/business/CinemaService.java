@@ -21,8 +21,12 @@ public class CinemaService {
         return cinemaRepository.findByNameContains(word);
     }
 
-    public Optional<List<Cinema>> getCinemaByCityName(String city_name){
-        return cinemaRepository.findByCityName(city_name);
+    public List<Cinema> getCinemasByCityName(String cityName) {
+    return cinemaRepository.findByAddress_City_Name(cityName);
+    }
+
+    public boolean existsByCityName(String cityName) {
+        return cinemaRepository.existsByAddress_City_Name(cityName);
     }
 
     public Boolean deleteIfExist(String name){
