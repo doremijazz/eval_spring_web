@@ -122,43 +122,43 @@ package "Entities"{
         class "CityService" as CS{
             - cityRepository : CityRepository
             + getallCities(): List<City>
-            + getCityById(Long id) : City
-            + getCityByPostal_code(String postalCode) : City
-            + getCityByNameContains(String word) : List<City>
+            + getCityById(Long id) : Optional<City>
+            + getCityByPostal_code(String postalCode) : Optional<City>
+            + getCityByNameContains(String word) : Optional<List<City><
             + deleteIfExists(String name) : Boolean
             + saveCity(City city) : City
-            + updateCity(String name, String PostalCode)
+            + updateCity(String name, String PostalCode) : Optional<City>
         }
         class "CinemaService" as CinS{ 
             - cinemaRepository : CinemaRepository
-            +getCinemaNameContains (String word) : List<Cinema>
-            +getCinemasByCity (City city) : List<Cinema>
+            +getCinemaNameContains (String word) : Optional<List<Cinema>>
+            +getCinemasByCity (City city) : Optional<List<Cinema>>
             + deleteIfExists(String name) : Boolean
             + saveCinema(Cinema cinema) : Cinema
-            + updateCinema(String name, Address address)
+            + updateCinema(String name, Address address) : Optional<Cinema>
 
         }
         class "MovieService" as MS{
             - movieRepository : MovieRepopsitory
-            + getMovieById(Long id) : Movie
-            + getMovieByTitle(String title) : Movie
+            + getMovieById(Long id) : Optional<Movie>
+            + getMovieByTitle(String title) : Optional<Movie>
             + deleteIfExists(String title) : Boolean
-            + saceMovie(Movie movie) : Movie
-            + updateMovie(String title, String description, Integer duration) : Movie
+            + saveMovie(Movie movie) : Movie
+            + updateMovie(String title, String description, Integer duration) : Optional<Movie>
 
         }
         class "ScreeningService" as SS{
             - screeningRepository : ScreeningRepository
-            + getScreeningByMovieTitle(String title) : List<Screening>
-            + getScreeningByMovieTitleAndCinemaName(String Title, String name) : List<Screening>
+            + getScreeningByMovieTitle(String title) : Optional<List<Screening>>
+            + getScreeningByMovieTitleAndCinemaName(String Title, String name) : Optional<List<Screening>>
             + deleteIfExists(Long id) : Boolean
             + saveScreening(Screening screening) : Screnning
-            + upadteScreening(DateTime date_time, Movie movie, Cinema cinema)
+            + upadteScreening(DateTime date_time, Movie movie, Cinema cinema) : Optional<Screening>
         }
         class "ReservationService" as ResaS{
             - reservationRepository : ReservationRepository
-            + getReservationById (Long id) : Reservation
-            + getReservationsByUserUsername(String username) : List<Reservation>
+            + getReservationById (Long id) : Optional<Reservation>
+            + getReservationsByUserUsername(String username) : Optional<List<Reservation>>
             + deleteIfExists (Long id) : Boolean
             + saveReservation(Reservation reservation) : Reservation
             + updateReservation(User user, Screening screening, Int number_of_seats) : Reservation
