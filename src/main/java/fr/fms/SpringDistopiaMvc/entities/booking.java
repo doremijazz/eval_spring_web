@@ -21,7 +21,7 @@ import groovyjarjarantlr4.v4.runtime.misc.NotNull;
 
 @Entity
 @Data @AllArgsConstructor @NoArgsConstructor @ToString
-public class booking {
+public class Booking {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
