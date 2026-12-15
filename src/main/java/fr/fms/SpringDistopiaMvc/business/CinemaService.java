@@ -1,0 +1,48 @@
+package fr.fms.SpringDistopiaMvc.business;
+
+import java.util.List;
+import java.util.Optional;
+
+import org.springframework.stereotype.Service;
+
+import fr.fms.SpringDistopiaMvc.dao.CinemaRepository;
+import fr.fms.SpringDistopiaMvc.entities.Address;
+import fr.fms.SpringDistopiaMvc.entities.Booking;
+import fr.fms.SpringDistopiaMvc.entities.Cinema;
+
+@Service
+public class CinemaService {
+    private final CinemaRepository cinemaRepository;
+
+    public CinemaService(CinemaRepository cinemaRepository){
+        this.cinemaRepository = cinemaRepository;
+    }
+
+    public Optional<List<Cinema>> getCinemaByNameConatains(String word){
+        return cinemaRepository.findByNameContains(word);
+    }
+
+    public Optional<List<Cinema>> getCinemaByCityName(String city_name){
+        return cinemaRepository.findByCityName(city_name);
+    }
+
+    public Boolean deleteIfExist(String name){
+        if (cinemaRepository.existsByName(name)){
+            cinemaRepository.deleteByName(name);
+            return true;
+        }
+        return false;
+    }
+    public Cinema saveCinema(Cinema cinema){
+        return cinemaRepository.save(cinema);
+    }
+    public Optional<Cinema> updateCinema(Long id, String name, Address address){
+        Optional<Cinema> cinema = cinemaRepository.findById(id);
+
+        return cinema.map(existingCinema -> {
+            existingCinema.setName(name);
+            existingCinema.setAddress(address);
+            return cinemaRepository.save(existingCinema);
+        });
+    }
+}
