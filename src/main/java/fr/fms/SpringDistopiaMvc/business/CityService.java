@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 
 import fr.fms.SpringDistopiaMvc.dao.CityRepository;
 import fr.fms.SpringDistopiaMvc.entities.City;
+import jakarta.transaction.Transactional;
 
 @Service
 public class CityService {
@@ -32,9 +33,10 @@ public class CityService {
         return cityRepository.findByNameContains(word);
     }
 
+    @Transactional
     public Boolean deleteIfExists(String name){
         if (cityRepository.existsByName(name)){
-            cityRepository.DeleteByName(name);
+            cityRepository.deleteByName(name);
             return true;
         }
         return false;
