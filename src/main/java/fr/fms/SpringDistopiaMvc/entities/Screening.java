@@ -16,7 +16,8 @@ public class Screening {
     private Long id;
 
     @NotNull
-    private LocalDateTime date_time;
+    @Column(name = "date_time")
+    private LocalDateTime dateTime;
 
     @ManyToOne
     @JoinColumn(name = "movie_id", nullable = false)

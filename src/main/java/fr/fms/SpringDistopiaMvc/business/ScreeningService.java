@@ -43,7 +43,7 @@ public class ScreeningService {
         Optional<Screening> screening = screeningRepository.findById(id);
 
         return screening.map(existingscreening -> {
-            existingscreening.setDate_time(date_time);
+            existingscreening.setDateTime(date_time);
             existingscreening.setMovie(movie);
             existingscreening.setCinema(cinema);
             return screeningRepository.save(existingscreening);
