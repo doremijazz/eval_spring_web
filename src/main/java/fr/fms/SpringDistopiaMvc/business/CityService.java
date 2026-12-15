@@ -48,7 +48,7 @@ public class CityService {
 
          return city.map(existingCity -> {
             existingCity.setName(name);
-            existingCity.setPostal_code(postal_code);
+            existingCity.setPostalCode(postal_code);
             return cityRepository.save(existingCity);
         });
     }

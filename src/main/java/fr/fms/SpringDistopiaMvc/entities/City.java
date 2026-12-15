@@ -1,5 +1,6 @@
 package fr.fms.SpringDistopiaMvc.entities;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
@@ -22,6 +23,6 @@ public class City {
     @NotBlank @Size(min=5, max=50, message = "Le nom de la ville doit contenir entre 5 et 50 caractéres")
     private String name;
 
-    @NotBlank @Size(min = 5, max = 5, message = "Saisir une code postal a 5 chiffres")
-    private String postal_code;
+    @NotBlank @Size(min = 5, max = 5, message = "Saisir une code postal a 5 chiffres") @Column(name = "postal_code")
+    private String postalCode;
 }
