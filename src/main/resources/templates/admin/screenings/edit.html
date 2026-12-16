@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Modifier une séance</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <h1 class="mb-4">Modifier une séance</h1>
+
+        <div th:if="${error}"
+             th:text="${error}"
+             class="alert alert-danger">
+        </div>
+
+        <form th:action="@{/admin/screenings/{id}/edit(id=${screening.id})}"
+              method="post">
+
+            <!-- FILM -->
+
+            <div class="mb-3">
+
+                <label for="movieId" class="form-label">
+                    Film
+                </label>
+
+                <select id="movieId"
+                        name="movieId"
+                        class="form-select"
+                        required>
+
+                    <option th:each="movie : ${movies}"
+                            th:value="${movie.id}"
+                            th:text="${movie.title}"
+                            th:selected="${movie.id == screening.movie.id}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- CINEMA -->
+
+            <div class="mb-3">
+
+                <label for="cinemaId" class="form-label">
+                    Cinéma
+                </label>
+
+                <select id="cinemaId"
+                        name="cinemaId"
+                        class="form-select"
+                        required>
+
+                    <option th:each="cinema : ${cinemas}"
+                            th:value="${cinema.id}"
+                            th:text="${cinema.name
+                                + ' - '
+                                + cinema.address.city.name}"
+                            th:selected="${cinema.id == screening.cinema.id}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- DATE ET HEURE -->
+
+            <div class="mb-3">
+
+                <label for="dateTime" class="form-label">
+                    Date et heure de la séance
+                </label>
+
+                <input type="datetime-local"
+                       id="dateTime"
+                       name="dateTime"
+                       th:value="${#temporals.format(
+                           screening.dateTime, 'yyyy-MM-dd')
+                           + 'T' +
+                           #temporals.format(
+                           screening.dateTime, 'HH:mm')}"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <!-- BOUTONS -->
+
+            <button type="submit"
+                    class="btn btn-warning">
+                Enregistrer les modifications
+            </button>
+
+            <a th:href="@{/admin/screenings}"
+               class="btn btn-secondary">
+                Annuler
+            </a>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
