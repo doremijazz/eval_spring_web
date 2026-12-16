@@ -1,6 +1,8 @@
 package fr.fms.SpringDistopiaMvc.config;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
@@ -26,7 +28,7 @@ public class IniData {
 
         return args -> {
 
-            // Éviter de recréer les données à chaque démarrage
+            // Éviter de recréer les données
             if (cityRepository.count() > 0) {
                 return;
             }
@@ -47,115 +49,208 @@ public class IniData {
                 new City(null, "Paris", "75000")
             );
 
+            City lyon = cityRepository.save(
+                new City(null, "Lyon", "69000")
+            );
+
+            City montpellier = cityRepository.save(
+                new City(null, "Montpellier", "34000")
+            );
+
             // ==========================
             // ADRESSES
             // ==========================
 
-            Address address1 = addressRepository.save(
-                new Address(null, "10 rue du Capitole", toulouse)
-            );
-
-            Address address2 = addressRepository.save(
-                new Address(null, "25 rue Alsace Lorraine", toulouse)
-            );
-
-            Address address3 = addressRepository.save(
-                new Address(null, "15 rue Sainte-Catherine", bordeaux)
-            );
-
-            Address address4 = addressRepository.save(
-                new Address(null, "20 avenue des Champs-Élysées", paris)
+            List<Address> addresses = addressRepository.saveAll(
+                List.of(
+                    new Address(null, "10 rue du Capitole", toulouse),
+                    new Address(null, "25 rue Alsace Lorraine", toulouse),
+                    new Address(null, "15 rue Sainte-Catherine", bordeaux),
+                    new Address(null, "20 quai des Chartrons", bordeaux),
+                    new Address(null, "20 avenue des Champs-Élysées", paris),
+                    new Address(null, "15 rue de Rivoli", paris),
+                    new Address(null, "10 place Bellecour", lyon),
+                    new Address(null, "25 cours Charlemagne", lyon),
+                    new Address(null, "12 place de la Comédie", montpellier),
+                    new Address(null, "8 avenue du Mondial 98", montpellier)
+                )
             );
 
             // ==========================
             // CINÉMAS
             // ==========================
 
-            Cinema cinema1 = cinemaRepository.save(
-                new Cinema(null, "Distopia Capitole", address1)
-            );
-
-            Cinema cinema2 = cinemaRepository.save(
-                new Cinema(null, "Distopia Toulouse Centre", address2)
-            );
-
-            Cinema cinema3 = cinemaRepository.save(
-                new Cinema(null, "Distopia Bordeaux", address3)
-            );
-
-            Cinema cinema4 = cinemaRepository.save(
-                new Cinema(null, "Distopia Paris", address4)
+            List<Cinema> cinemas = cinemaRepository.saveAll(
+                List.of(
+                    new Cinema(null, "Distopia Capitole", addresses.get(0)),
+                    new Cinema(null, "Distopia Toulouse Centre", addresses.get(1)),
+                    new Cinema(null, "Distopia Bordeaux", addresses.get(2)),
+                    new Cinema(null, "Distopia Chartrons", addresses.get(3)),
+                    new Cinema(null, "Distopia Paris", addresses.get(4)),
+                    new Cinema(null, "Distopia Rivoli", addresses.get(5)),
+                    new Cinema(null, "Distopia Bellecour", addresses.get(6)),
+                    new Cinema(null, "Distopia Confluence", addresses.get(7)),
+                    new Cinema(null, "Distopia Comédie", addresses.get(8)),
+                    new Cinema(null, "Distopia Odysseum", addresses.get(9))
+                )
             );
 
             // ==========================
             // FILMS
             // ==========================
 
-            Movie movie1 = movieRepository.save(
-                new Movie(null, "Interstellar",
-                    "Un voyage à travers l'espace et le temps.", 169)
-            );
+            List<Movie> movies = movieRepository.saveAll(
+                List.of(
+                    new Movie(null, "Interstellar",
+                        "Un voyage à travers l'espace et le temps.", 169),
 
-            Movie movie2 = movieRepository.save(
-                new Movie(null, "Inception",
-                    "Une exploration du monde des rêves.", 148)
-            );
+                    new Movie(null, "Inception",
+                        "Une exploration du monde des rêves.", 148),
 
-            Movie movie3 = movieRepository.save(
-                new Movie(null, "Avatar",
-                    "Une aventure sur la planète Pandora.", 162)
-            );
+                    new Movie(null, "Avatar",
+                        "Une aventure sur la planète Pandora.", 162),
 
-            Movie movie4 = movieRepository.save(
-                new Movie(null, "Dune",
-                    "Une aventure sur la planète Arrakis.", 155)
+                    new Movie(null, "Dune",
+                        "Une aventure sur la planète Arrakis.", 155),
+
+                    new Movie(null, "Dune : Deuxième partie",
+                        "Paul Atréides rejoint les Fremen.", 166),
+
+                    new Movie(null, "Harry Potter à l'école des sorciers",
+                        "Un jeune sorcier découvre le monde de la magie.", 152),
+
+                    new Movie(null, "Harry Potter et la Chambre des secrets",
+                        "Une mystérieuse menace apparaît à Poudlard.", 161),
+
+                    new Movie(null, "Le Roi Lion",
+                        "Simba part à la découverte de son destin.", 88),
+
+                    new Movie(null, "Ratatouille",
+                        "Un rat rêve de devenir un grand chef cuisinier.", 111),
+
+                    new Movie(null, "Titanic",
+                        "Une histoire d'amour à bord du célèbre paquebot.", 194)
+                )
             );
 
             // ==========================
             // SÉANCES
             // ==========================
 
-            Screening screening1 = screeningRepository.save(
-                new Screening(null,
-                    LocalDateTime.now().plusDays(1).withHour(14).withMinute(0),
-                    movie1, cinema1)
-            );
+            LocalDate date = LocalDate.now().plusDays(1);
 
-            Screening screening2 = screeningRepository.save(
-                new Screening(null,
-                    LocalDateTime.now().plusDays(1).withHour(18).withMinute(0),
-                    movie2, cinema1)
-            );
+            List<Screening> screenings = screeningRepository.saveAll(
+                List.of(
 
-            screeningRepository.save(
-                new Screening(null,
-                    LocalDateTime.now().plusDays(2).withHour(20).withMinute(30),
-                    movie1, cinema2)
-            );
+                    // Distopia Capitole
+                    // Interstellar : 3 séances
 
-            screeningRepository.save(
-                new Screening(null,
-                    LocalDateTime.now().plusDays(2).withHour(16).withMinute(0),
-                    movie3, cinema3)
-            );
+                    new Screening(null,
+                        date.atTime(10, 30),
+                        movies.get(0), cinemas.get(0)),
 
-            screeningRepository.save(
-                new Screening(null,
-                    LocalDateTime.now().plusDays(3).withHour(19).withMinute(0),
-                    movie4, cinema4)
-            );
+                    new Screening(null,
+                        date.atTime(14, 0),
+                        movies.get(0), cinemas.get(0)),
 
-            screeningRepository.save(
-                new Screening(null,
-                    LocalDateTime.now().plusDays(3).withHour(21).withMinute(0),
-                    movie2, cinema3)
+                    new Screening(null,
+                        date.atTime(19, 30),
+                        movies.get(0), cinemas.get(0)),
+
+                    new Screening(null,
+                        date.atTime(18, 0),
+                        movies.get(1), cinemas.get(0)),
+
+                    // Distopia Toulouse Centre
+
+                    new Screening(null,
+                        date.atTime(14, 30),
+                        movies.get(0), cinemas.get(1)),
+
+                    new Screening(null,
+                        date.atTime(20, 0),
+                        movies.get(2), cinemas.get(1)),
+
+                    // Distopia Bordeaux
+                    // Dune : 2 séances
+
+                    new Screening(null,
+                        date.atTime(14, 0),
+                        movies.get(3), cinemas.get(2)),
+
+                    new Screening(null,
+                        date.atTime(20, 30),
+                        movies.get(3), cinemas.get(2)),
+
+                    // Distopia Chartrons
+
+                    new Screening(null,
+                        date.atTime(16, 0),
+                        movies.get(4), cinemas.get(3)),
+
+                    new Screening(null,
+                        date.plusDays(1).atTime(18, 0),
+                        movies.get(4), cinemas.get(3)),
+
+                    // Distopia Paris
+
+                    new Screening(null,
+                        date.atTime(15, 0),
+                        movies.get(3), cinemas.get(4)),
+
+                    new Screening(null,
+                        date.atTime(20, 0),
+                        movies.get(5), cinemas.get(4)),
+
+                    // Distopia Rivoli
+
+                    new Screening(null,
+                        date.atTime(14, 0),
+                        movies.get(5), cinemas.get(5)),
+
+                    new Screening(null,
+                        date.atTime(18, 0),
+                        movies.get(6), cinemas.get(5)),
+
+                    // Distopia Bellecour
+
+                    new Screening(null,
+                        date.atTime(10, 0),
+                        movies.get(7), cinemas.get(6)),
+
+                    new Screening(null,
+                        date.atTime(15, 0),
+                        movies.get(7), cinemas.get(6)),
+
+                    // Distopia Confluence
+
+                    new Screening(null,
+                        date.atTime(16, 30),
+                        movies.get(8), cinemas.get(7)),
+
+                    // Distopia Comédie
+
+                    new Screening(null,
+                        date.atTime(20, 30),
+                        movies.get(9), cinemas.get(8)),
+
+                    // Distopia Odysseum
+
+                    new Screening(null,
+                        date.atTime(14, 0),
+                        movies.get(2), cinemas.get(9)),
+
+                    new Screening(null,
+                        date.plusDays(1).atTime(19, 0),
+                        movies.get(2), cinemas.get(9))
+                )
             );
 
             // ==========================
             // UTILISATEURS
             // ==========================
 
-            User admin = userRepository.save(
+            userRepository.save(
                 new User(null,
                     "admin",
                     passwordEncoder.encode("Admin123!"),
@@ -174,14 +269,28 @@ public class IniData {
             // ==========================
 
             bookingRepository.save(
-                new Booking(null, user, screening1, 2)
+                new Booking(null, user, screenings.get(0), 2)
             );
 
             bookingRepository.save(
-                new Booking(null, user, screening2, 1)
+                new Booking(null, user, screenings.get(1), 1)
             );
 
-            System.out.println("Base de données Distopia initialisée !");
+            // ==========================
+            // RÉCAPITULATIF
+            // ==========================
+
+            System.out.println("==============================");
+            System.out.println("Base Distopia initialisée !");
+            System.out.println("==============================");
+            System.out.println("Villes : " + cityRepository.count());
+            System.out.println("Adresses : " + addressRepository.count());
+            System.out.println("Cinémas : " + cinemaRepository.count());
+            System.out.println("Films : " + movieRepository.count());
+            System.out.println("Séances : " + screeningRepository.count());
+            System.out.println("Utilisateurs : " + userRepository.count());
+            System.out.println("Réservations : " + bookingRepository.count());
+            System.out.println("==============================");
         };
     }
 }
