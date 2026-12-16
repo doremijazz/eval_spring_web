@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Cinémas</title>
+</head>
+
+<body>
+
+<main layout:fragment="content"
+      class="container my-5 flex-grow-1">
+
+    <h1 class="text-center mb-5">
+        Les cinémas de [[${city.name}]]
+    </h1>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered programming">
+
+            <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Rue</th>
+                    <th>Code postal</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="cinema : ${cinemas}">
+
+                    <td th:text="${cinema.name}"></td>
+
+                    <td th:text="${cinema.address.street}"></td>
+
+                    <td th:text="${cinema.address.postalCode}"></td>
+
+                    <td class="text-center">
+                        <a class="btn btn-primary"
+                           th:href="@{/cinemas/{id}/movies(id=${cinema.id})}">
+                            Films
+                        </a>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(cinemas)}">
+                    <td colspan="4" class="text-center">
+                        Aucun cinéma disponible dans [[${city.name}]].
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <a class="btn btn-secondary" th:href="@{/cities}">
+        Retour aux villes
+    </a>
+
+</main>
+
+</body>
+</html>
