@@ -1,13 +1,16 @@
 package fr.fms.SpringDistopiaMvc.web;
 
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.server.ResponseStatusException;
 
 import fr.fms.SpringDistopiaMvc.business.CinemaService;
 import fr.fms.SpringDistopiaMvc.business.CityService;
+import fr.fms.SpringDistopiaMvc.entities.City;
 
 @Controller
 @RequestMapping("/cities")
@@ -30,10 +33,18 @@ public class CityController {
 
     @GetMapping("/{id}/cinemas")
     public String getCinemasByCity(@PathVariable Long id,
-                                   Model model) {
+                                Model model) {
 
-        model.addAttribute("city", cityService.getCityById(id));
-        model.addAttribute("cinemas", cinemaService.getByCityId(id));
+        City city = cityService.getCityById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Ville introuvable"
+                ));
+
+        model.addAttribute("city", city);
+
+        model.addAttribute("cinemas",
+                cinemaService.getByCityId(id));
 
         return "cinemas/index";
     }
