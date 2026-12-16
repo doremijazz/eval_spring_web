@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Modifier un film</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <h1 class="mb-4">Modifier un film</h1>
+
+        <div th:if="${error}"
+             th:text="${error}"
+             class="alert alert-danger">
+        </div>
+
+        <form th:action="@{/admin/movies/{id}/edit(id=${movie.id})}"
+              method="post">
+
+            <!-- TITRE -->
+
+            <div class="mb-3">
+
+                <label for="title" class="form-label">
+                    Titre du film
+                </label>
+
+                <input type="text"
+                       id="title"
+                       name="title"
+                       th:value="${movie.title}"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="mb-3">
+
+                <label for="description" class="form-label">
+                    Description
+                </label>
+
+                <textarea id="description"
+                          name="description"
+                          th:text="${movie.description}"
+                          class="form-control"
+                          rows="5"
+                          required></textarea>
+
+            </div>
+
+            <!-- DUREE -->
+
+            <div class="mb-3">
+
+                <label for="duration" class="form-label">
+                    Durée (en minutes)
+                </label>
+
+                <input type="number"
+                       id="duration"
+                       name="duration"
+                       th:value="${movie.duration}"
+                       class="form-control"
+                       min="1"
+                       required>
+
+            </div>
+
+            <!-- BOUTONS -->
+
+            <button type="submit"
+                    class="btn btn-warning">
+                Enregistrer les modifications
+            </button>
+
+            <a th:href="@{/admin/movies}"
+               class="btn btn-secondary">
+                Annuler
+            </a>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
