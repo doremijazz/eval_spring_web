@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Administration - Villes</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <div class="d-flex justify-content-between mb-4">
+
+            <h1>Gestion des villes</h1>
+
+            <a th:href="@{/admin/cities/add}"
+               class="btn btn-success">
+                Ajouter une ville
+            </a>
+
+        </div>
+
+        <div th:if="${error}"
+             th:text="${error}"
+             class="alert alert-danger">
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Code postal</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="city : ${cities}">
+
+                        <td th:text="${city.id}"></td>
+
+                        <td th:text="${city.name}"></td>
+
+                        <td th:text="${city.postalCode}"></td>
+
+                        <td>
+
+                            <a th:href="@{/admin/cities/{id}/edit(id=${city.id})}"
+                               class="btn btn-warning btn-sm">
+                                Modifier
+                            </a>
+
+                            <form th:action="@{/admin/cities/{id}/delete(id=${city.id})}"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Supprimer cette ville ?');">
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Supprimer
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(cities)}">
+
+                        <td colspan="4"
+                            class="text-center">
+                            Aucune ville enregistrée.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a th:href="@{/admin}"
+           class="btn btn-secondary">
+            Retour à l'administration
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
