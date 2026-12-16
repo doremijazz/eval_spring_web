@@ -1,0 +1,41 @@
+@startuml ajouter-reservation
+
+actor Utilisateur as U
+
+participant "View" as V
+participant "BookingController" as BC
+participant "BookingService" as BS
+participant "BookingRepitory" as BR
+
+U -> V : Choisir une séance
+activate V
+
+U -> V : Réserver 2 places
+
+V -> BC : add(screeningId, 2)
+activate BC
+
+note right of BC
+    Récupération de la séance
+    et de l'utilisateur connecté
+end note
+
+BC -> BS : saveBooking(booking)
+activate BS
+
+BS -> BR : save(booking)
+activate BR
+
+BR --> BS : Booking
+deactivate BR
+
+BS --> BC : Booking
+deactivate BS
+
+BC --> V : Redirection
+deactivate BC
+
+V --> U : Réservation confirmée
+deactivate V
+
+@enduml
