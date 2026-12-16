@@ -11,6 +11,9 @@ import fr.fms.SpringDistopiaMvc.entities.Cinema;
 import fr.fms.SpringDistopiaMvc.entities.Movie;
 import fr.fms.SpringDistopiaMvc.entities.Screening;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 @Service
 public class ScreeningService {
     private final ScreeningRepository screeningRepository;
@@ -54,14 +57,23 @@ public class ScreeningService {
         return screeningRepository.findDistinctMoviesAndCinemas();
     }
 
-    public List<Screening> getByMovieAndCinema(
-            Long movieId,
-            Long cinemaId) {
+    public Page<Object[]> getDistinctMoviesAndCinemas(
+            Pageable pageable) {
 
-        return screeningRepository.findByMovieIdAndCinemaId(
-                movieId, cinemaId);
+        return screeningRepository
+            .findDistinctMoviesAndCinemas(pageable);
     }
     public Optional<Screening> getById(Long id) {
         return screeningRepository.findById(id);
     }
+
+    public List<Screening> getByMovieAndCinema(
+            Long movieId,
+            Long cinemaId) {
+
+        return screeningRepository
+            .findByMovieIdAndCinemaIdOrderByDateTimeAsc(
+                movieId, cinemaId
+            );
+        }
 }
