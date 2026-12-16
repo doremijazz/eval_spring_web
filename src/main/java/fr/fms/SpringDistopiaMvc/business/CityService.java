@@ -54,4 +54,15 @@ public class CityService {
             return cityRepository.save(existingCity);
         });
     }
+    public long countCities() {
+        return cityRepository.count();
+    }
+
+    public boolean deleteCityById(Long id) {
+        if (cityRepository.existsById(id)) {
+            cityRepository.deleteById(id);
+            return true;
+        }
+        return false;
+    }
 }
