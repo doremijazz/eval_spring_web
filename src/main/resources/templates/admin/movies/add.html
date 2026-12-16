@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Ajouter un film</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <h1 class="mb-4">Ajouter un film</h1>
+
+        <div th:if="${error}"
+             th:text="${error}"
+             class="alert alert-danger">
+        </div>
+
+        <form th:action="@{/admin/movies/add}"
+              method="post">
+
+            <!-- TITRE -->
+
+            <div class="mb-3">
+
+                <label for="title" class="form-label">
+                    Titre du film
+                </label>
+
+                <input type="text"
+                       id="title"
+                       name="title"
+                       class="form-control"
+                       placeholder="Ex. Interstellar"
+                       required>
+
+            </div>
+
+            <!-- DESCRIPTION -->
+
+            <div class="mb-3">
+
+                <label for="description" class="form-label">
+                    Description
+                </label>
+
+                <textarea id="description"
+                          name="description"
+                          class="form-control"
+                          rows="5"
+                          placeholder="Saisir le synopsis du film..."
+                          required></textarea>
+
+            </div>
+
+            <!-- DUREE -->
+
+            <div class="mb-3">
+
+                <label for="duration" class="form-label">
+                    Durée (en minutes)
+                </label>
+
+                <input type="number"
+                       id="duration"
+                       name="duration"
+                       class="form-control"
+                       min="1"
+                       placeholder="120"
+                       required>
+
+            </div>
+
+            <!-- BOUTONS -->
+
+            <button type="submit"
+                    class="btn btn-success">
+                Enregistrer
+            </button>
+
+            <a th:href="@{/admin/movies}"
+               class="btn btn-secondary">
+                Annuler
+            </a>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
