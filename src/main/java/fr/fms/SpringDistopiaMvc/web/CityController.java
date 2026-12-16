@@ -6,6 +6,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 
 import fr.fms.SpringDistopiaMvc.business.CinemaService;
@@ -26,8 +27,13 @@ public class CityController {
     }
 
     @GetMapping
-    public String getAll(Model model) {
-        model.addAttribute("cities", cityService.getAllCities());
+    public String getAll(
+            @RequestParam(name = "keyword", defaultValue = "") String keyword,
+            Model model) {
+
+        model.addAttribute("cities", cityService.getCityByNameContains(keyword));
+        model.addAttribute("keyword", keyword);
+
         return "cities/index";
     }
 
