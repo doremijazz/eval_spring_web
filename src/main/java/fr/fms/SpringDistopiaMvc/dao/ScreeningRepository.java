@@ -18,4 +18,5 @@ public interface ScreeningRepository extends JpaRepository<Screening, Long> {
         FROM Screening s
         """)
     List<Object[]> findDistinctMoviesAndCinemas();
+    List<Screening> findByMovieIdAndCinemaId(Long movieId, Long cinemaId);
 }
