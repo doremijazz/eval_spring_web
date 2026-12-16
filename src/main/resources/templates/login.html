@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Connexion - SpringShop</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+
+<body class="bg-light">
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow">
+                <div class="card-header bg-dark text-white">
+                    <h3 class="text-center">Connexion</h3>
+                </div>
+
+                <div class="card-body">
+
+                    <div th:if="${param.error}"
+                         class="alert alert-danger">
+                        Identifiant ou mot de passe incorrect.
+                    </div>
+
+                    <div th:if="${param.logout}"
+                         class="alert alert-success">
+                        Vous avez été déconnecté.
+                    </div>
+
+                    <div th:if="${param.registered}"
+                         class="alert alert-success">
+                        Votre compte a bien été créé.
+                    </div>
+
+                    <form th:action="@{/login}" method="post">
+
+                        <div class="mb-3">
+                            <label for="username" class="form-label">
+                                Nom d'utilisateur
+                            </label>
+
+                            <input type="text"
+                                   id="username"
+                                   name="username"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="password" class="form-label">
+                                Mot de passe
+                            </label>
+
+                            <input type="password"
+                                   id="password"
+                                   name="password"
+                                   class="form-control"
+                                   required>
+                        </div>
+
+                        <button type="submit"
+                                class="btn btn-primary w-100">
+                            Se connecter
+                        </button>
+
+                    </form>
+
+                    <hr>
+
+                    <p class="text-center">
+                        Vous n'avez pas de compte ?
+                    </p>
+
+                    <a th:href="@{/register}"
+                       class="btn btn-outline-primary w-100">
+                        Créer un compte
+                    </a>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
