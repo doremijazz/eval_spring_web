@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title th:text="${movie.title}">Film</title>
+</head>
+
+<body>
+
+<main layout:fragment="content"
+      class="container my-5 flex-grow-1">
+
+    <h1 class="text-center mb-5"
+        th:text="${movie.title}">
+    </h1>
+
+    <div class="card">
+
+        <div class="card-header">
+            Informations sur le film
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Titre :</strong>
+                <span th:text="${movie.title}"></span>
+            </p>
+
+            <p>
+                <strong>Réalisateur :</strong>
+                <span th:text="${movie.director}"></span>
+            </p>
+
+            <p>
+                <strong>Genre :</strong>
+                <span th:text="${movie.genre}"></span>
+            </p>
+
+            <p>
+                <strong>Durée :</strong>
+                <span th:text="${movie.duration}"></span>
+                minutes
+            </p>
+
+            <hr>
+
+            <h5>Synopsis</h5>
+
+            <p th:text="${movie.description}"></p>
+
+        </div>
+
+        <div class="card-footer d-flex gap-2">
+
+            <button type="button"
+                    class="btn btn-secondary"
+                    onclick="history.back()">
+                Retour
+            </button>
+
+            <a class="btn btn-secondary"
+               th:href="@{/}">
+                Accueil
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
