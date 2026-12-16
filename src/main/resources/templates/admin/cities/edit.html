@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Modifier une ville</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <h1 class="mb-4">Modifier une ville</h1>
+
+        <form th:action="@{/admin/cities/{id}/edit(id=${city.id})}"
+              method="post">
+
+            <div class="mb-3">
+
+                <label for="name" class="form-label">
+                    Nom de la ville
+                </label>
+
+                <input type="text"
+                       id="name"
+                       name="name"
+                       th:value="${city.name}"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <div class="mb-3">
+
+                <label for="postalCode" class="form-label">
+                    Code postal
+                </label>
+
+                <input type="text"
+                       id="postalCode"
+                       name="postalCode"
+                       th:value="${city.postalCode}"
+                       class="form-control"
+                       pattern="[0-9]{5}"
+                       maxlength="5"
+                       required>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-warning">
+                Enregistrer les modifications
+            </button>
+
+            <a th:href="@{/admin/cities}"
+               class="btn btn-secondary">
+                Annuler
+            </a>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
