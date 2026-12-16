@@ -75,5 +75,13 @@ public class ScreeningService {
             .findByMovieIdAndCinemaIdOrderByDateTimeAsc(
                 movieId, cinemaId
             );
-        }
+    }
+    public List<Screening> getAllScreenings() {
+        return screeningRepository.findAll();
+    }
+
+    public long countScreenings() {
+        return screeningRepository.count();
+    }
+
 }
