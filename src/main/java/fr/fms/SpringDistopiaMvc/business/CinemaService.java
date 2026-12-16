@@ -1,8 +1,10 @@
 package fr.fms.SpringDistopiaMvc.business;
 
+import fr.fms.SpringDistopiaMvc.dao.CityRepository;
 import java.util.List;
 import java.util.Optional;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
 import fr.fms.SpringDistopiaMvc.dao.CinemaRepository;
@@ -11,10 +13,12 @@ import fr.fms.SpringDistopiaMvc.entities.Cinema;
 
 @Service
 public class CinemaService {
+    private final CityRepository cityRepository;
     private final CinemaRepository cinemaRepository;
 
-    public CinemaService(CinemaRepository cinemaRepository){
+    public CinemaService(CinemaRepository cinemaRepository, CityRepository cityRepository){
         this.cinemaRepository = cinemaRepository;
+        this.cityRepository = cityRepository;
     }
 
     public Optional<List<Cinema>> getCinemaByNameConatains(String word){
@@ -47,5 +51,9 @@ public class CinemaService {
             existingCinema.setAddress(address);
             return cinemaRepository.save(existingCinema);
         });
+    }
+
+    public Optional<List<Cinema>> getByCityId(Long cityId) {
+        return cinemaRepository.findByAddressCityId(cityId);
     }
 }
