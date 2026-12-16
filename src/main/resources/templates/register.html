@@ -1,12 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
 <head>
     <meta charset="UTF-8">
-    <title>Inscription - SpringShop</title>
-    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+    <title>Inscription - Distopia</title>
 </head>
 
 <body class="bg-light">
+
+    <main layout:fragment="content">
 
 <div class="container mt-5">
     <div class="row justify-content-center">
@@ -88,6 +93,6 @@
         </div>
     </div>
 </div>
-
+</main>
 </body>
 </html>
