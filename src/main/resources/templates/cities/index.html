@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Villes</title>
+</head>
+
+<body>
+
+<main layout:fragment="content"
+      class="container my-5 flex-grow-1">
+
+    <h1 class="text-center mb-5">Les villes</h1>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered programming">
+
+            <thead>
+                <tr>
+                    <th>Ville</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr th:each="city : ${cities}">
+
+                    <td th:text="${city.name}"></td>
+
+                    <td class="text-center">
+                        <a class="btn btn-primary"
+                           th:href="@{/cities/{id}/cinemas(id=${city.id})}">
+                            Cinémas
+                        </a>
+                    </td>
+
+                </tr>
+
+                <tr th:if="${#lists.isEmpty(cities)}">
+                    <td colspan="2" class="text-center">
+                        Aucune ville disponible.
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</main>
+
+</body>
+</html>
