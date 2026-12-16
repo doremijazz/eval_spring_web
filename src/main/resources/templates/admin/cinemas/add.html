@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Ajouter un cinéma</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <h1 class="mb-4">Ajouter un cinéma</h1>
+
+        <div th:if="${error}"
+             th:text="${error}"
+             class="alert alert-danger">
+        </div>
+
+        <form th:action="@{/admin/cinemas/add}"
+              method="post">
+
+            <!-- NOM -->
+
+            <div class="mb-3">
+
+                <label for="name" class="form-label">
+                    Nom du cinéma
+                </label>
+
+                <input type="text"
+                       id="name"
+                       name="name"
+                       class="form-control"
+                       placeholder="Ex. Cinéma Capitole"
+                       required>
+
+            </div>
+
+            <!-- ADRESSE -->
+
+            <div class="mb-3">
+
+                <label for="addressId" class="form-label">
+                    Adresse
+                </label>
+
+                <select id="addressId"
+                        name="addressId"
+                        class="form-select"
+                        required>
+
+                    <option value="">
+                        Sélectionner une adresse
+                    </option>
+
+                    <option th:each="address : ${addresses}"
+                            th:value="${address.id}"
+                            th:text="${address.street
+                                + ' - '
+                                + address.city.postalCode
+                                + ' '
+                                + address.city.name}">
+                    </option>
+
+                </select>
+
+                <div class="form-text">
+
+                    L'adresse n'existe pas ?
+
+                    <a th:href="@{/admin/addresses/add}">
+                        Ajouter une adresse
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- BOUTONS -->
+
+            <button type="submit"
+                    class="btn btn-success">
+                Enregistrer
+            </button>
+
+            <a th:href="@{/admin/cinemas}"
+               class="btn btn-secondary">
+                Annuler
+            </a>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
