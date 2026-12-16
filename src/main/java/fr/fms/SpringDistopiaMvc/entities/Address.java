@@ -1,5 +1,6 @@
 package fr.fms.SpringDistopiaMvc.entities;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.GeneratedValue;
@@ -25,7 +26,9 @@ public class Address {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank @Size(min = 3, max = 200, message ="Saisie le numéro de la rue et le nom de la rue vous avez entre 20 et 200 caractéres")
+    @NotBlank
+    @Size(min = 3, max = 200)
+    @Column(nullable = false, length = 200)
     private String street;
 
     @ManyToOne @JoinColumn(name = "city_id")
