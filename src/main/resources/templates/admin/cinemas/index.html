@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Administration - Cinémas</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <div class="d-flex justify-content-between
+                    align-items-center mb-4">
+
+            <h1>Gestion des cinémas</h1>
+
+            <a th:href="@{/admin/cinemas/add}"
+               class="btn btn-success">
+                Ajouter un cinéma
+            </a>
+
+        </div>
+
+        <!-- MESSAGES -->
+
+        <div th:if="${success}"
+             th:text="${success}"
+             class="alert alert-success">
+        </div>
+
+        <div th:if="${error}"
+             th:text="${error}"
+             class="alert alert-danger">
+        </div>
+
+        <!-- TABLEAU -->
+
+        <div class="table-responsive">
+
+            <table class="table table-striped table-hover">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nom</th>
+                        <th>Rue</th>
+                        <th>Ville</th>
+                        <th>Code postal</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr th:each="cinema : ${cinemas}">
+
+                        <td th:text="${cinema.id}"></td>
+
+                        <td th:text="${cinema.name}"></td>
+
+                        <td th:text="${cinema.address.street}"></td>
+
+                        <td th:text="${cinema.address.city.name}"></td>
+
+                        <td th:text="${cinema.address.city.postalCode}"></td>
+
+                        <td>
+
+                            <a th:href="@{/admin/cinemas/{id}/edit(id=${cinema.id})}"
+                               class="btn btn-warning btn-sm">
+                                Modifier
+                            </a>
+
+                            <form th:action="@{/admin/cinemas/{id}/delete(id=${cinema.id})}"
+                                  method="post"
+                                  class="d-inline"
+                                  onsubmit="return confirm('Supprimer ce cinéma ?');">
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Supprimer
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    <tr th:if="${#lists.isEmpty(cinemas)}">
+
+                        <td colspan="6" class="text-center">
+                            Aucun cinéma enregistré.
+                        </td>
+
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <a th:href="@{/admin}"
+           class="btn btn-secondary">
+            Retour à l'administration
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
