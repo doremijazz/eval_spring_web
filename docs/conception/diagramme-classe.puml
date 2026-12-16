@@ -99,6 +99,9 @@ package "Entities"{
             findByUserUsername(String username) : Optional<Lis<Reservation>>
             deleteById(Long id) : void
         }
+        interface "AddressRepository" as AR{
+
+        }
 
         UR ..> U
         CR ..> C
@@ -106,6 +109,7 @@ package "Entities"{
         MR ..> M
         SR ..> S
         ResaR ..> Resa
+        AR ..> A
     }
 
     package "Service"{
@@ -173,28 +177,88 @@ package "Entities"{
         ResaS --> ResaR
     }
 
-    package "web"{
-        class "UserController" as UC{
-            - userService : UserService
-            + login(): String
-            + Register() : String
-            + RegisterUser(String username, String Password, String confirmPassword) : String
+    package "web" {
 
-
-        }
-        class "CityController" as CC
-        class "CinemaController" as CinC
-        class "MovieController" as MC
-        class "ScreeningController" as SC
-        class "ReservationController" as ResaC
-
-        UC --> US
-        CC --> CS
-        CinC --> CinS
-        MC --> MS
-        SC --> SS
-        ResaC --> ResaS
+    class "UserController" as UC {
+        - userService : UserService
+        + login() : String
+        + register() : String
+        + registerUser(username : String, password : String, confirmPassword : String, model : Model) : String
     }
+
+    class "CityController" as CC {
+        - cityService : CityService
+        + index(model : Model) : String
+        + details(id : Long, model : Model) : String
+    }
+
+    class "CinemaController" as CinC {
+        - cinemaService : CinemaService
+        - cityService : CityService
+        - screeningService : ScreeningService
+        + index(model : Model) : String
+        + search(keyword : String, model : Model) : String
+        + findByCity(cityId : Long, model : Model) : String
+        + details(id : Long, model : Model) : String
+    }
+
+    class "MovieController" as MC {
+        - movieService : MovieService
+        + index(model : Model) : String
+        + details(id : Long, model : Model) : String
+    }
+
+    class "ScreeningController" as SC {
+        - screeningService : ScreeningService
+        + index(movieId : Long, cinemaId : Long, model : Model) : String
+        + details(id : Long, model : Model) : String
+    }
+
+    class "BookingController" as BC {
+        - bookingService : BookingService
+        - screeningService : ScreeningService
+        - userService : UserService
+        + index(principal : Principal, model : Model) : String
+        + add(screeningId : Long, numberOfSeats : Integer, principal : Principal) : String
+        + delete(id : Long, principal : Principal) : String
+    }
+
+    class "HomeController" as HC {
+        - screeningService : ScreeningService
+        + index(model : Model) : String
+    }
+
+    class "AdminController" as AR {
+        - cinemaService : CinemaService
+        - movieService : MovieService
+        - cityService : CityService
+        - screeningService : ScreeningService
+        + index(model : Model) : String
+    }
+
+    HC --> SS
+
+    UC --> US
+
+    CC --> CS
+
+    CinC --> CinS
+    CinC --> CS
+    CinC --> SS
+
+    MC --> MS
+
+    SC --> SS
+
+    BC --> ResaS
+    BC --> SS
+    BC --> US
+
+    AR --> CinS
+    AR --> MS
+    AR --> CS
+    AR --> SS
+}
 
     package "View" {
         class "UserView" as UV
@@ -211,7 +275,7 @@ package "Entities"{
     CTV -->CC
     SV -->SC
     MV --> MC
-    RV --> ResaC
+    RV --> BC
     AV --> UV
     AV --> CV
     AV --> CTV
