@@ -36,4 +36,42 @@ public class MovieService {
     public List<Movie> getByCinemaIdAndTitle(Long id, String keyword) {
         return movieRepository.findByCinemaIdAndTitle(id, keyword);
     }
+    public List<Movie> getAllMovies() {
+        return movieRepository.findAll();
+    }
+
+    public long countMovies() {
+        return movieRepository.count();
+    }
+
+    public Movie saveMovie(Movie movie) {
+        return movieRepository.save(movie);
+    }
+
+    public boolean deleteMovieById(Long id) {
+
+        if (movieRepository.existsById(id)) {
+            movieRepository.deleteById(id);
+            return true;
+        }
+
+        return false;
+    }
+
+    public Optional<Movie> updateMovie(
+            Long id,
+            String title,
+            String description,
+            int duration) {
+
+        return movieRepository.findById(id)
+            .map(existingMovie -> {
+
+                existingMovie.setTitle(title);
+                existingMovie.setDescription(description);
+                existingMovie.setDuration(duration);
+
+                return movieRepository.save(existingMovie);
+            });
+    }
 }
