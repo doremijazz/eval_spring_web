@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Administration</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <h1 class="mb-3">Tableau de bord - Administration</h1>
+
+        <p class="text-muted mb-4">
+            Gérer le parc cinématographique et les réservations.
+        </p>
+
+        <div class="row g-4">
+
+            <!-- VILLES -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100 text-center">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">Villes</h5>
+
+                        <p class="display-6"
+                           th:text="${cityCount}">0</p>
+
+                        <a th:href="@{/admin/cities}"
+                           class="btn btn-primary">
+                            Gérer les villes
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ADRESSES -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100 text-center">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">Adresses</h5>
+
+                        <p class="display-6"
+                           th:text="${addressCount}">0</p>
+
+                        <a th:href="@{/admin/addresses}"
+                           class="btn btn-primary">
+                            Gérer les adresses
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- CINEMAS -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100 text-center">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">Cinémas</h5>
+
+                        <p class="display-6"
+                           th:text="${cinemaCount}">0</p>
+
+                        <a th:href="@{/admin/cinemas}"
+                           class="btn btn-primary">
+                            Gérer les cinémas
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FILMS -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100 text-center">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">Films</h5>
+
+                        <p class="display-6"
+                           th:text="${movieCount}">0</p>
+
+                        <a th:href="@{/admin/movies}"
+                           class="btn btn-primary">
+                            Gérer les films
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SEANCES -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100 text-center">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">Séances</h5>
+
+                        <p class="display-6"
+                           th:text="${screeningCount}">0</p>
+
+                        <a th:href="@{/admin/screenings}"
+                           class="btn btn-primary">
+                            Gérer les séances
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- RESERVATIONS -->
+
+            <div class="col-12 col-md-6 col-lg-4">
+
+                <div class="card shadow-sm h-100 text-center">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">Réservations</h5>
+
+                        <p class="display-6"
+                           th:text="${bookingCount}">0</p>
+
+                        <a th:href="@{/admin/bookings}"
+                           class="btn btn-primary">
+                            Gérer les réservations
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <a th:href="@{/}"
+           class="btn btn-secondary mt-4">
+            Retour à l'accueil
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
