@@ -60,4 +60,12 @@ public class CinemaService {
     public Optional<Cinema> getById(Long id) {
         return cinemaRepository.findById(id);
     }
+
+    public List<Cinema> getByCityIdAndName(Long cityId, String keyword) {
+
+    return cinemaRepository
+            .findByAddressCityIdAndNameContainingIgnoreCase(
+                    cityId, keyword
+            );
+}
 }
