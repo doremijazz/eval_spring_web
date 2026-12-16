@@ -210,8 +210,8 @@ package "Entities"{
 
     class "ScreeningController" as SC {
         - screeningService : ScreeningService
-        - movieService : MovieService
-        + getScreeningsByMovie(id : Long, model : Model) : String
+        + index(movieId : Long, cinemaId : Long, model : Model) : String
+        + details(id : Long, model : Model) : String
     }
 
     class "BookingController" as BC {
@@ -224,7 +224,7 @@ package "Entities"{
     }
 
     class "HomeController" as HC {
-        - movieService : MovieService
+        - screeningService : ScreeningService
         + index(model : Model) : String
     }
 
@@ -236,7 +236,7 @@ package "Entities"{
         + index(model : Model) : String
     }
 
-    HC --> MS
+    HC --> SS
 
     UC --> US
 
@@ -249,7 +249,6 @@ package "Entities"{
     MC --> MS
 
     SC --> SS
-    SC --> MS
 
     BC --> ResaS
     BC --> SS
