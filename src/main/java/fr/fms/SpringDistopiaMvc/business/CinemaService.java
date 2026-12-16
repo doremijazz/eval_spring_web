@@ -56,4 +56,8 @@ public class CinemaService {
     public Optional<List<Cinema>> getByCityId(Long cityId) {
         return cinemaRepository.findByAddressCityId(cityId);
     }
+
+    public Optional<Cinema> getById(Long id) {
+        return cinemaRepository.findById(id);
+    }
 }
