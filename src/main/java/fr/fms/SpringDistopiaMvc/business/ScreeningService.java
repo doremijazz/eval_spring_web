@@ -49,4 +49,8 @@ public class ScreeningService {
             return screeningRepository.save(existingscreening);
         });
     }
+
+    public List<Object[]> getDistinctMoviesAndCinemas() {
+        return screeningRepository.findDistinctMoviesAndCinemas();
+    }
 }
