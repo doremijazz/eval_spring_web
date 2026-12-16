@@ -7,6 +7,7 @@ import java.util.List;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
 import fr.fms.SpringDistopiaMvc.dao.*;
@@ -27,6 +28,24 @@ public class IniData {
             PasswordEncoder passwordEncoder) {
 
         return args -> {
+
+            userRepository.findByUsername("admin").ifPresent(admin -> {
+
+                admin.setPassword(
+                    passwordEncoder.encode("Admin123!")
+                );
+
+                userRepository.save(admin);
+            });
+
+            userRepository.findByUsername("user").ifPresent(user -> {
+
+                user.setPassword(
+                    passwordEncoder.encode("User123!")
+                );
+
+                userRepository.save(user);
+            });
 
             // Éviter de recréer les données
             if (cityRepository.count() > 0) {
