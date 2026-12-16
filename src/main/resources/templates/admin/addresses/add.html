@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Ajouter une adresse</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <h1 class="mb-4">Ajouter une adresse</h1>
+
+        <div th:if="${error}"
+             th:text="${error}"
+             class="alert alert-danger">
+        </div>
+
+        <form th:action="@{/admin/addresses/add}"
+              method="post">
+
+            <!-- RUE -->
+
+            <div class="mb-3">
+
+                <label for="street" class="form-label">
+                    Rue
+                </label>
+
+                <input type="text"
+                       id="street"
+                       name="street"
+                       class="form-control"
+                       placeholder="Ex. 15 rue Alsace-Lorraine"
+                       required>
+
+            </div>
+
+            <!-- VILLE -->
+
+            <div class="mb-3">
+
+                <label for="cityId" class="form-label">
+                    Ville
+                </label>
+
+                <select id="cityId"
+                        name="cityId"
+                        class="form-select"
+                        required>
+
+                    <option value="">
+                        Sélectionner une ville
+                    </option>
+
+                    <option th:each="city : ${cities}"
+                            th:value="${city.id}"
+                            th:text="${city.name + ' (' + city.postalCode + ')'}">
+                    </option>
+
+                </select>
+
+            </div>
+
+            <!-- BOUTONS -->
+
+            <button type="submit"
+                    class="btn btn-success">
+                Enregistrer
+            </button>
+
+            <a th:href="@{/admin/addresses}"
+               class="btn btn-secondary">
+                Annuler
+            </a>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
