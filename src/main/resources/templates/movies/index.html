@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Films</title>
+</head>
+
+<body>
+
+<main layout:fragment="content"
+      class="container my-5 flex-grow-1">
+
+    <h1 class="text-center mb-5">
+        Les films du cinéma [[${cinema.name}]]
+    </h1>
+
+    <!-- Recherche par mot-clé -->
+
+    <form method="get"
+          th:action="@{/cinemas/{id}/movies(id=${cinema.id})}"
+          class="mb-4">
+
+        <div class="input-group">
+
+            <input type="search"
+                   name="keyword"
+                   class="form-control"
+                   placeholder="Rechercher un film..."
+                   th:value="${keyword}">
+
+            <button type="submit" class="btn btn-primary">
+                Rechercher
+            </button>
+
+            <a class="btn btn-secondary"
+               th:href="@{/cinemas/{id}/movies(id=${cinema.id})}">
+                Réinitialiser
+            </a>
+
+        </div>
+
+    </form>
+
+    <!-- Tableau des films -->
+
+    <table class="table table-striped table-hover">
+
+        <thead class="table-dark">
+            <tr>
+                <th>Titre</th>
+                <th class="text-center">Informations</th>
+                <th class="text-center">Séances</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <tr th:each="movie : ${movies}">
+
+                <td th:text="${movie.title}"></td>
+
+                <td class="text-center">
+
+                    <a class="btn btn-primary"
+                       th:href="@{/movies/{id}(id=${movie.id})}">
+                        Info
+                    </a>
+
+                </td>
+
+                <td class="text-center">
+
+                    <a class="btn btn-danger"
+                       th:href="@{/screenings(movieId=${movie.id},
+                                             cinemaId=${cinema.id})}">
+                        Séances
+                    </a>
+
+                </td>
+
+            </tr>
+
+            <!-- Aucun résultat -->
+
+            <tr th:if="${#lists.isEmpty(movies)}">
+                <td colspan="3" class="text-center">
+                    Aucun film trouvé.
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+    <!-- Navigation -->
+
+    <div class="d-flex gap-2 mt-4">
+
+        <a class="btn btn-secondary"
+           th:href="@{/cities/{id}/cinemas(id=${cinema.address.city.id})}">
+            Retour aux cinémas
+        </a>
+
+        <a class="btn btn-secondary"
+           th:href="@{/}">
+            Accueil
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>
