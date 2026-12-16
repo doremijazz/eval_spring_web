@@ -1,5 +1,6 @@
 package fr.fms.SpringDistopiaMvc.web;
 
+import fr.fms.SpringDistopiaMvc.business.ScreeningService;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,10 +17,12 @@ import fr.fms.SpringDistopiaMvc.entities.Movie;
 @Controller
 @RequestMapping("/movies")
 public class MovieController {
+    private final ScreeningService screeningService;
     private final MovieService movieService;
 
-    public MovieController(MovieService movieService){
+    public MovieController(MovieService movieService, ScreeningService screeningService){
         this.movieService = movieService;
+        this.screeningService = screeningService;
     }
 
     @GetMapping("/{id}")
@@ -33,7 +36,28 @@ public class MovieController {
 
         model.addAttribute("movie", movie);
 
-        return "movie/details";
+        return "movies/details";
     }
+
+    @GetMapping("/{id}/screenings")
+    public String getScreenings(
+            @PathVariable Long id,
+            @RequestParam Long cinemaId,
+            Model model) {
+
+        Movie movie = movieService.getMovieById(id)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.NOT_FOUND,
+                        "Film introuvable"
+                ));
+
+        model.addAttribute("movie", movie);
+
+        model.addAttribute("screenings",
+                screeningService.getByMovieAndCinema(id, cinemaId));
+
+        return "screenings/index";
+    }
+        
     
 }
