@@ -1,7 +1,9 @@
 package fr.fms.SpringDistopiaMvc.business;
 
+import java.util.List;
 import java.util.Optional;
 
+import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Service;
 
 import fr.fms.SpringDistopiaMvc.dao.MovieRepository;
@@ -29,5 +31,9 @@ public class MovieService {
             return true;
         }
         return false;
+    }
+
+    public List<Movie> getByCinemaIdAndTitle(Long id, String keyword) {
+        return movieRepository.findByCinemaIdAndTitle(id, keyword);
     }
 }
