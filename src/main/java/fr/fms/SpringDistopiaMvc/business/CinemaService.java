@@ -63,9 +63,26 @@ public class CinemaService {
 
     public List<Cinema> getByCityIdAndName(Long cityId, String keyword) {
 
-    return cinemaRepository
-            .findByAddressCityIdAndNameContainingIgnoreCase(
-                    cityId, keyword
-            );
-}
+        return cinemaRepository
+                .findByAddressCityIdAndNameContainingIgnoreCase(
+                        cityId, keyword
+                );
+    }
+    public List<Cinema> getAllCinemas() {
+        return cinemaRepository.findAll();
+    }
+
+    public long countCinemas() {
+        return cinemaRepository.count();
+    }
+
+    public boolean deleteCinemaById(Long id) {
+
+        if (cinemaRepository.existsById(id)) {
+            cinemaRepository.deleteById(id);
+            return true;
+        }
+
+        return false;
+    }
 }
