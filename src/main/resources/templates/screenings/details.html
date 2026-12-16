@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Séance</title>
+</head>
+
+<body>
+
+<main layout:fragment="content"
+      class="container my-5 flex-grow-1">
+
+    <h1 class="text-center mb-5">
+        Détails de la séance
+    </h1>
+
+    <div class="card">
+
+        <div class="card-header">
+            Informations sur la séance
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Film :</strong>
+                <span th:text="${screening.movie.title}"></span>
+            </p>
+
+            <p>
+                <strong>Cinéma :</strong>
+                <span th:text="${screening.cinema.name}"></span>
+            </p>
+
+            <p>
+                <strong>Ville :</strong>
+                <span th:text="${screening.cinema.address.city.name}">
+                </span>
+            </p>
+
+            <p>
+                <strong>Adresse :</strong>
+                <span th:text="${screening.cinema.address.street}">
+                </span>
+
+                <span th:text="${screening.cinema.address.postalCode}">
+                </span>
+            </p>
+
+            <p>
+                <strong>Date :</strong>
+                <span th:text="${#temporals.format(
+                    screening.dateTime, 'dd/MM/yyyy')}">
+                </span>
+            </p>
+
+            <p>
+                <strong>Heure :</strong>
+                <span th:text="${#temporals.format(
+                    screening.dateTime, 'HH:mm')}">
+                </span>
+            </p>
+
+        </div>
+
+        <div class="card-footer d-flex gap-2 flex-wrap">
+
+            <a class="btn btn-success"
+               th:href="@{/bookings/new(screeningId=${screening.id})}">
+                Réserver
+            </a>
+
+            <a class="btn btn-primary"
+               th:href="@{/movies/{id}(id=${screening.movie.id})}">
+                Informations sur le film
+            </a>
+
+            <a class="btn btn-primary"
+               th:href="@{/cinemas/{id}(id=${screening.cinema.id})}">
+                Informations sur le cinéma
+            </a>
+
+            <a class="btn btn-secondary"
+               th:href="@{/movies/{id}/screenings(
+                   id=${screening.movie.id},
+                   cinemaId=${screening.cinema.id})}">
+                Retour aux séances
+            </a>
+
+            <a class="btn btn-secondary"
+               th:href="@{/}">
+                Accueil
+            </a>
+
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>
