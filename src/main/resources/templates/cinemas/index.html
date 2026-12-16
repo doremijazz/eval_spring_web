@@ -41,10 +41,17 @@
                     <td th:text="${cinema.address.city.postalCode}"></td>
 
                     <td class="text-center">
+
                         <a class="btn btn-primary"
-                           th:href="@{/cinemas/{id}/movies(id=${cinema.id})}">
+                        th:href="@{/cinemas/{id}(id=${cinema.id})}">
+                            Info
+                        </a>
+
+                        <a class="btn btn-danger"
+                        th:href="@{/cinemas/{id}/movies(id=${cinema.id})}">
                             Films
                         </a>
+
                     </td>
 
                 </tr>
