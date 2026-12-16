@@ -1,0 +1,28 @@
+body {
+    background-color: white;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+}
+
+.programming tbody tr:nth-child(even) td {
+    background-color: #b6dfff;
+}
+
+.programming th {
+    text-align: center;
+}
+
+.programming td {
+    vertical-align: middle;
+}
+
+footer a {
+    color: inherit;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
