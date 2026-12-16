@@ -20,7 +20,7 @@ public class City {
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank @Size(min=5, max=50, message = "Le nom de la ville doit contenir entre 5 et 50 caractéres")
+    @NotBlank @Size(min=3, max=50, message = "Le nom de la ville doit contenir entre 3 et 50 caractéres")
     private String name;
 
     @NotBlank @Size(min = 5, max = 5, message = "Saisir une code postal a 5 chiffres") @Column(name = "postal_code")
