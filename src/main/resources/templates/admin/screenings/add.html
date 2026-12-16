@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Ajouter une séance</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <h1 class="mb-4">Ajouter une séance</h1>
+
+        <div th:if="${error}"
+             th:text="${error}"
+             class="alert alert-danger">
+        </div>
+
+        <form th:action="@{/admin/screenings/add}"
+              method="post">
+
+            <!-- FILM -->
+
+            <div class="mb-3">
+
+                <label for="movieId" class="form-label">
+                    Film
+                </label>
+
+                <select id="movieId"
+                        name="movieId"
+                        class="form-select"
+                        required>
+
+                    <option value="">
+                        Sélectionner un film
+                    </option>
+
+                    <option th:each="movie : ${movies}"
+                            th:value="${movie.id}"
+                            th:text="${movie.title}">
+                    </option>
+
+                </select>
+
+                <div class="form-text">
+                    <a th:href="@{/admin/movies/add}">
+                        Ajouter un film
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- CINEMA -->
+
+            <div class="mb-3">
+
+                <label for="cinemaId" class="form-label">
+                    Cinéma
+                </label>
+
+                <select id="cinemaId"
+                        name="cinemaId"
+                        class="form-select"
+                        required>
+
+                    <option value="">
+                        Sélectionner un cinéma
+                    </option>
+
+                    <option th:each="cinema : ${cinemas}"
+                            th:value="${cinema.id}"
+                            th:text="${cinema.name
+                                + ' - '
+                                + cinema.address.city.name}">
+                    </option>
+
+                </select>
+
+                <div class="form-text">
+                    <a th:href="@{/admin/cinemas/add}">
+                        Ajouter un cinéma
+                    </a>
+                </div>
+
+            </div>
+
+            <!-- DATE ET HEURE -->
+
+            <div class="mb-3">
+
+                <label for="dateTime" class="form-label">
+                    Date et heure de la séance
+                </label>
+
+                <input type="datetime-local"
+                       id="dateTime"
+                       name="dateTime"
+                       class="form-control"
+                       required>
+
+            </div>
+
+            <!-- BOUTONS -->
+
+            <button type="submit"
+                    class="btn btn-success">
+                Enregistrer
+            </button>
+
+            <a th:href="@{/admin/screenings}"
+               class="btn btn-secondary">
+                Annuler
+            </a>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
