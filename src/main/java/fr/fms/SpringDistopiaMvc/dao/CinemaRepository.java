@@ -14,5 +14,5 @@ public interface CinemaRepository extends JpaRepository<Cinema, Long> {
     List<Cinema> findByAddress_City_Name(String name);
     Boolean existsByName(String name);
     void deleteByName(String name);
-    Optional<List<Cinema>> findByAddressCityId(Long cityId);
+    List<Cinema> findByAddressCityId(Long cityId);
 }
