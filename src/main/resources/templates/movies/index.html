@@ -74,8 +74,9 @@
                 <td class="text-center">
 
                     <a class="btn btn-danger"
-                       th:href="@{/screenings(movieId=${movie.id},
-                                             cinemaId=${cinema.id})}">
+                    th:href="@{/movies/{id}/screenings(
+                        id=${movie.id},
+                        cinemaId=${cinema.id})}">
                         Séances
                     </a>
 
