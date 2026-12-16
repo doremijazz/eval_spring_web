@@ -2,6 +2,7 @@ package fr.fms.SpringDistopiaMvc.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.password.NoOpPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,48 +23,46 @@ public class SecurityConfig {
         http
             .authorizeHttpRequests(auth -> auth
 
-                // Pages accessibles à tous
+                // Pages publiques
                 .requestMatchers(
                     "/",
-                    "/index",
                     "/login",
                     "/register",
-                    "/basket",
-                    "/add",
-                    "/remove",
+                    "/error",
                     "/css/**",
                     "/js/**",
-                    "/images/**"
+                    "/images/**",
+                    "/favicon.ico"
                 ).permitAll()
 
-                // Fonctionnalités réservées aux ADMIN
+                // Consultation publique
                 .requestMatchers(
-                    "/article",
-                    "/save",
-                    "/delete",
-                    "/edit"
-                ).hasRole("ADMIN")
+                    HttpMethod.GET,
+                    "/movies/**",
+                    "/cinemas/**",
+                    "/screenings/**",
+                    "/cities/**"
+                ).permitAll()
 
-                // Fonctionnalités nécessitant un compte
-                .requestMatchers(
-                    "/checkout",
-                    "/order",
-                    "/orders"
-                ).hasAnyRole("USER", "ADMIN")
+                // Administration
+                .requestMatchers("/admin/**")
+                    .hasRole("ADMIN")
+
+                // Réservations
+                .requestMatchers("/bookings/**")
+                    .hasAnyRole("USER", "ADMIN")
 
                 .anyRequest().authenticated()
             )
 
             .formLogin(form -> form
                 .loginPage("/login")
-                .loginProcessingUrl("/login")
-                .defaultSuccessUrl("/index", false)
-                .failureUrl("/login?error")
+                .defaultSuccessUrl("/", true)
                 .permitAll()
             )
 
             .logout(logout -> logout
-                .logoutSuccessUrl("/index")
+                .logoutSuccessUrl("/")
                 .permitAll()
             );
 
