@@ -53,4 +53,15 @@ public class ScreeningService {
     public List<Object[]> getDistinctMoviesAndCinemas() {
         return screeningRepository.findDistinctMoviesAndCinemas();
     }
+
+    public List<Screening> getByMovieAndCinema(
+            Long movieId,
+            Long cinemaId) {
+
+        return screeningRepository.findByMovieIdAndCinemaId(
+                movieId, cinemaId);
+    }
+    public Optional<Screening> getById(Long id) {
+        return screeningRepository.findById(id);
+    }
 }
