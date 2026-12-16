@@ -38,8 +38,10 @@ public class CityController {
     }
 
     @GetMapping("/{id}/cinemas")
-    public String getCinemasByCity(@PathVariable Long id,
-                                Model model) {
+    public String getCinemasByCity(
+            @PathVariable Long id,
+            @RequestParam(name = "keyword", defaultValue = "") String keyword,
+            Model model) {
 
         City city = cityService.getCityById(id)
                 .orElseThrow(() -> new ResponseStatusException(
@@ -50,7 +52,9 @@ public class CityController {
         model.addAttribute("city", city);
 
         model.addAttribute("cinemas",
-                cinemaService.getByCityId(id));
+                cinemaService.getByCityIdAndName(id, keyword));
+
+        model.addAttribute("keyword", keyword);
 
         return "cinemas/index";
     }
