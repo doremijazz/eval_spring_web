@@ -88,6 +88,95 @@
 
     </div>
 
+    <!-- ========================== -->
+    <!-- PAGINATION                 -->
+    <!-- ========================== -->
+
+    <nav th:if="${totalPages > 1}"
+         aria-label="Pagination"
+         class="mt-4">
+
+        <ul class="pagination justify-content-center">
+
+            <!-- Première page -->
+
+            <li class="page-item"
+                th:classappend="${currentPage == 0} ? 'disabled'">
+
+                <a class="page-link"
+                   th:href="@{/(page=0)}">
+                    &laquo;
+                </a>
+
+            </li>
+
+            <!-- Page précédente -->
+
+            <li class="page-item"
+                th:classappend="${currentPage == 0} ? 'disabled'">
+
+                <a class="page-link"
+                   th:href="@{/(page=${currentPage - 1})}">
+                    Précédent
+                </a>
+
+            </li>
+
+            <!-- Numéros des pages -->
+
+            <li class="page-item"
+                th:each="i : ${#numbers.sequence(0, totalPages - 1)}"
+                th:classappend="${i == currentPage} ? 'active'">
+
+                <a class="page-link"
+                   th:href="@{/(page=${i})}"
+                   th:text="${i + 1}">
+                </a>
+
+            </li>
+
+            <!-- Page suivante -->
+
+            <li class="page-item"
+                th:classappend="${currentPage >= totalPages - 1}
+                    ? 'disabled'">
+
+                <a class="page-link"
+                   th:href="@{/(page=${currentPage + 1})}">
+                    Suivant
+                </a>
+
+            </li>
+
+            <!-- Dernière page -->
+
+            <li class="page-item"
+                th:classappend="${currentPage >= totalPages - 1}
+                    ? 'disabled'">
+
+                <a class="page-link"
+                   th:href="@{/(page=${totalPages - 1})}">
+                    &raquo;
+                </a>
+
+            </li>
+
+        </ul>
+
+    </nav>
+
+    <!-- Indicateur de page -->
+
+    <p class="text-center text-muted"
+       th:if="${totalPages > 0}">
+
+        Page
+        <span th:text="${currentPage + 1}"></span>
+        sur
+        <span th:text="${totalPages}"></span>
+
+    </p>
+
 </main>
 
 </body>
