@@ -29,7 +29,7 @@ public class CityService {
         return cityRepository.findByPostalCode(postal_code);
     }
 
-    public Optional<List<City>> getCityByNameContains(String word){
+    public List<City> getCityByNameContains(String word){
         return cityRepository.findByNameContains(word);
     }
 
