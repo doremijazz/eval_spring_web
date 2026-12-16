@@ -188,9 +188,13 @@ package "Entities"{
 
     class "CityController" as CC {
         - cityService : CityService
-        + index(model : Model) : String
-        + details(id : Long, model : Model) : String
+        - cinemaService : CinemaService
+
+        + getAll(model : Model) : String
+        + getCinemasByCity(id : Long, model : Model) : String
     }
+
+
 
     class "CinemaController" as CinC {
         - cinemaService : CinemaService
@@ -241,6 +245,7 @@ package "Entities"{
     UC --> US
 
     CC --> CS
+    CC --> CinS
 
     CinC --> CinS
     CinC --> CS
