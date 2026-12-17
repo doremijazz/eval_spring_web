@@ -1,0 +1,50 @@
+# Prérequis techniques - Distopia
+
+# Environnement
+Java JDK 17
+Apache Maven
+MariaDB Server
+Git
+
+# Framework
+Spring Boot
+
+# Dépendances Maven
+Spring Web
+Spring Data JPA
+Spring Security
+Thymeleaf
+Thymeleaf Layout Dialect
+Thymeleaf Extras Spring Security
+MariaDB JDBC Driver
+Lombok
+Jakarta Validation
+
+# Interface utilisateur
+HTML5
+CSS3
+Bootstrap 5
+
+# Outils de développement
+Visual Studio Code
+PlantUML
+
+# Base de données
+Nom de la base : distopia
+Port MariaDB : 3306
+
+# Serveur web
+Apache Tomcat intégré à Spring Boot
+Port : 8081
+
+# Installation des dépendances
+mvn dependency:resolve
+
+# Compilation du projet
+mvn clean compile
+
+# Lancement de l'application
+mvn spring-boot:run
+
+# Les dépendances et leurs versions sont définies
+# dans le fichier pom.xml et gérées par Maven.
