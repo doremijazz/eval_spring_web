@@ -1,243 +1,305 @@
 @startuml diagramme-classe
+
 top to bottom direction
 skinparam linetype ortho
 
-package "Entities"{
+package "Entities" {
+
     class "User" as U {
-        -id : Long
+        - id : Long
         - username : String
-        - first_name : String
-        -last_name : String
-        - email : String
         - password : String
         - role : Role
     }
+
     enum "Role" as R {
-        - VISITOR
-        - USER
-        - ADMIN
+        VISITOR
+        USER
+        ADMIN
     }
+
     class "City" as C {
-        -id : Long
+        - id : Long
         - name : String
-        - postal_code : String
+        - postalCode : String
     }
-    class "Cinema" as Cin {
-        -id : Long
-        - name : String
-        - address : Address
-    }
+
     class "Address" as A {
-        -id : Long
+        - id : Long
         - street : String
         - city : City
     }
+
+    class "Cinema" as Cin {
+        - id : Long
+        - name : String
+        - address : Address
+    }
+
     class "Movie" as M {
-        -id : Long
+        - id : Long
         - title : String
         - description : String
-        - duration : Integer
+        - duration : int
     }
+
     class "Screening" as S {
-        -id : Long
-        - date_time : LocalDateTime
+        - id : Long
+        - dateTime : LocalDateTime
         - movie : Movie
         - cinema : Cinema
     }
 
-    class "Reservation" as Resa {
-        -id : Long
+    class "Booking" as B {
+        - id : Long
         - user : User
         - screening : Screening
-        - number_of_seats : Integer
+        - numberOfSeats : int
     }
 
-    Cin ..> A
-    A "1"--"1..*" C
-    Cin "1..*"--"1" S
-    S "1"--"1..*" M
     U ..> R
-    Resa "1"--"0..*" S
-    Resa "1"--"1..*" U
-
+    A "0..*" -- "1" C
+    Cin "0..*" -- "1" A
+    S "0..*" -- "1" Cin
+    S "0..*" -- "1" M
+    B "0..*" -- "1" S
+    B "0..*" -- "1" U
 }
 
-    package "Dao"{
-        interface "UserRepository" as UR{
-            findById(Long id) : Optional<User>
-            findByUsername(String username) : Optional<User>
-            findByRole(Role role) : List<User>
-            existByUsername(String username) : Boolean
-            deleteByUsername (String username) : void
+package "Dao" {
 
-        }
-        interface "CityRepository" as CR{
-            findById(Long Id) : Optional<City>
-            findByNameContains(String word) : Optional<List<City>>
-            findByPostalCode(String postal_code) : Optional<City>
-            existByName(String name) : Boolean
-            deleteByName(String name) : void
-        }
-        interface "CinemaRepository" as CinR{
-            findByNameContains(String word) : Optional<Cinema>
-            findByCityName(String city_name) : Optional<List<Cinema>>
-            existByCityName(String city_name) : Boolean
-            deleteByName(String name) : void
-        }
-        interface "MovieRepository" as MR{
-            findById(Long id) : Optional<Movie>
-            findByTitle(String title) : Optional<Movie>
-            deleteByTitle(String title) : void
-        }
-        interface "ScreeningRepository" as SR{
-            findByMovieTitle(String title) : Optional<List<Screening>>
-            findByMovieTitleAndCinameNAme(String title, String name) : Optional<List<Screening>>
-            deleteById(Long id) : void
-        }
-        interface "ReservationRepository" as ResaR{
-            findById(Long id) : Optional<Reservation>
-            findByUserUsername(String username) : Optional<Lis<Reservation>>
-            deleteById(Long id) : void
-        }
-        interface "AddressRepository" as AR{
-
-        }
-
-        UR ..> U
-        CR ..> C
-        CinR ..> Cin
-        MR ..> M
-        SR ..> S
-        ResaR ..> Resa
-        AR ..> A
+    interface "UserRepository" as UR {
+        findByUsername(String username) : Optional<User>
+        findByRole(Role role) : List<User>
+        existsByUsername(String username) : boolean
+        deleteByUsername(String username) : void
     }
 
-    package "Service"{
-        class "UserService" as US{
-            - UserRepository : UserRepository
-            + getallUsers() :List<User>
-            + getUserById(Long id) : User
-            + getUserByUsername(String username) : User
-            + deleteIfExists(String username) : Boolean
-            + getUserssByRole(Role role) : List<USer>
-            + saveUser(User user) : User
-            + updateUser(String username, String newPAssword, Role newRome) : User
-        }
-        class "CityService" as CS{
-            - cityRepository : CityRepository
-            + getallCities(): List<City>
-            + getCityById(Long id) : Optional<City>
-            + getCityByPostal_code(String postalCode) : Optional<City>
-            + getCityByNameContains(String word) : Optional<List<City><
-            + deleteIfExists(String name) : Boolean
-            + saveCity(City city) : City
-            + updateCity(String name, String PostalCode) : Optional<City>
-        }
-        class "CinemaService" as CinS{ 
-            - cinemaRepository : CinemaRepository
-            +getCinemaNameContains (String word) : Optional<List<Cinema>>
-            +getCinemasByCity (City city) : Optional<List<Cinema>>
-            + deleteIfExists(String name) : Boolean
-            + saveCinema(Cinema cinema) : Cinema
-            + updateCinema(String name, Address address) : Optional<Cinema>
-
-        }
-        class "MovieService" as MS{
-            - movieRepository : MovieRepopsitory
-            + getMovieById(Long id) : Optional<Movie>
-            + getMovieByTitle(String title) : Optional<Movie>
-            + deleteIfExists(String title) : Boolean
-            + saveMovie(Movie movie) : Movie
-            + updateMovie(String title, String description, Integer duration) : Optional<Movie>
-
-        }
-        class "ScreeningService" as SS{
-            - screeningRepository : ScreeningRepository
-            + getScreeningByMovieTitle(String title) : Optional<List<Screening>>
-            + getScreeningByMovieTitleAndCinemaName(String Title, String name) : Optional<List<Screening>>
-            + deleteIfExists(Long id) : Boolean
-            + saveScreening(Screening screening) : Screnning
-            + upadteScreening(DateTime date_time, Movie movie, Cinema cinema) : Optional<Screening>
-        }
-        class "ReservationService" as ResaS{
-            - reservationRepository : ReservationRepository
-            + getReservationById (Long id) : Optional<Reservation>
-            + getReservationsByUserUsername(String username) : Optional<List<Reservation>>
-            + deleteIfExists (Long id) : Boolean
-            + saveReservation(Reservation reservation) : Reservation
-            + updateReservation(User user, Screening screening, Int number_of_seats) : Reservation
-
-        }
-
-        US --> UR
-        CS --> CR
-        CinS --> CinR
-        MS --> MR
-        SS --> SR
-        ResaS --> ResaR
+    interface "CityRepository" as CR {
+        findByNameContains(String word) : List<City>
+        findByPostalCode(String postalCode) : Optional<City>
+        existsByName(String name) : boolean
+        deleteByName(String name) : void
     }
 
-    package "web" {
+    interface "AddressRepository" as AddrR {
+    }
+
+    interface "CinemaRepository" as CinR {
+        findByNameContains(String word) : Optional<List<Cinema>>
+        findByAddressCityId(Long cityId) : List<Cinema>
+        findByAddressCityIdAndNameContainingIgnoreCase(Long cityId, String keyword) : List<Cinema>
+    }
+
+    interface "MovieRepository" as MR {
+        findByTitle(String title) : Optional<Movie>
+        findByCinemaIdAndTitle(Long cinemaId, String keyword) : List<Movie>
+    }
+
+    interface "ScreeningRepository" as SR {
+        findByMovieTitle(String title) : Optional<List<Screening>>
+        findByMovieTitleAndCinemaName(String title, String name) : Optional<List<Screening>>
+        findDistinctMoviesAndCinemas(Pageable pageable) : Page<Object[]>
+        findByMovieIdAndCinemaIdOrderByDateTimeAsc(Long movieId, Long cinemaId) : List<Screening>
+    }
+
+    interface "BookingRepitory" as BR {
+        findByUserUsername(String username) : Optional<List<Booking>>
+    }
+
+    UR ..> U
+    CR ..> C
+    AddrR ..> A
+    CinR ..> Cin
+    MR ..> M
+    SR ..> S
+    BR ..> B
+}
+
+package "Service" {
+
+    class "UserService" as US {
+        - userRepository : UserRepository
+        - passwordEncoder : PasswordEncoder
+        + getAllUsers() : List<User>
+        + getUserById(Long id) : User
+        + getUserByUsername(String username) : User
+        + saveUser(User user) : User
+    }
+
+    class "CityService" as CS {
+        - cityRepository : CityRepository
+        + getAllCities() : List<City>
+        + getCityById(Long id) : Optional<City>
+        + getCityByNameContains(String word) : List<City>
+        + saveCity(City city) : City
+        + updateCity(Long id, String name, String postalCode) : Optional<City>
+        + deleteCityById(Long id) : boolean
+        + countCities() : long
+    }
+
+    class "AddressService" as AddrS {
+        - addressRepository : AddressRepository
+        + getAllAddresses() : List<Address>
+        + getAddressById(Long id) : Optional<Address>
+        + saveAddress(Address address) : Address
+        + updateAddress(Long id, String street, City city) : Optional<Address>
+        + deleteAddressById(Long id) : boolean
+        + countAddresses() : long
+    }
+
+    class "CinemaService" as CinS {
+        - cinemaRepository : CinemaRepository
+        - cityRepository : CityRepository
+        + getAllCinemas() : List<Cinema>
+        + getById(Long id) : Optional<Cinema>
+        + getByCityIdAndName(Long cityId, String keyword) : List<Cinema>
+        + saveCinema(Cinema cinema) : Cinema
+        + updateCinema(Long id, String name, Address address) : Optional<Cinema>
+        + deleteCinemaById(Long id) : boolean
+        + countCinemas() : long
+    }
+
+    class "MovieService" as MS {
+        - movieRepository : MovieRepository
+        + getAllMovies() : List<Movie>
+        + getMovieById(Long id) : Optional<Movie>
+        + getByCinemaIdAndTitle(Long id, String keyword) : List<Movie>
+        + saveMovie(Movie movie) : Movie
+        + updateMovie(Long id, String title, String description, int duration) : Optional<Movie>
+        + deleteMovieById(Long id) : boolean
+        + countMovies() : long
+    }
+
+    class "ScreeningService" as SS {
+        - screeningRepository : ScreeningRepository
+        + getAllScreenings() : List<Screening>
+        + getById(Long id) : Optional<Screening>
+        + getByMovieAndCinema(Long movieId, Long cinemaId) : List<Screening>
+        + getDistinctMoviesAndCinemas(Pageable pageable) : Page<Object[]>
+        + saveScreening(Screening screening) : Screening
+        + updateScreening(Long id, LocalDateTime dateTime, Movie movie, Cinema cinema) : Optional<Screening>
+        + deleteIfExists(Long id) : Boolean
+        + countScreenings() : long
+    }
+
+    class "BookingService" as BS {
+        - bookingRepository : BookingRepitory
+        + getAllBookings() : List<Booking>
+        + getBookingById(Long id) : Optional<Booking>
+        + getBookingByUserUsername(String username) : Optional<List<Booking>>
+        + saveBooking(Booking booking) : Booking
+        + updateBooking(Long id, User user, Screening screening, int numberOfSeats) : Optional<Booking>
+        + deleteIfExists(Long id) : boolean
+        + countBookings() : long
+    }
+
+    US --> UR
+    CS --> CR
+    AddrS --> AddrR
+    CinS --> CinR
+    CinS --> CR
+    MS --> MR
+    SS --> SR
+    BS --> BR
+}
+
+package "web" {
 
     class "UserController" as UC {
         - userService : UserService
         + login() : String
         + register() : String
-        + registerUser(username : String, password : String, confirmPassword : String, model : Model) : String
+        + registerUser(String username, String password, String confirmPassword, Model model) : String
     }
 
     class "CityController" as CC {
         - cityService : CityService
         - cinemaService : CinemaService
-
-        + getAll(model : Model) : String
-        + getCinemasByCity(id : Long, model : Model) : String
+        + getAll(String keyword, Model model) : String
+        + getCinemasByCity(Long id, String keyword, Model model) : String
     }
-
-
 
     class "CinemaController" as CinC {
         - cinemaService : CinemaService
-        - cityService : CityService
-        - screeningService : ScreeningService
-        + index(model : Model) : String
-        + search(keyword : String, model : Model) : String
-        + findByCity(cityId : Long, model : Model) : String
-        + details(id : Long, model : Model) : String
+        - movieService : MovieService
+        + details(Long id, Model model) : String
+        + getMoviesByCinema(Long id, String keyword, Model model) : String
     }
 
     class "MovieController" as MC {
         - movieService : MovieService
-        + index(model : Model) : String
-        + details(id : Long, model : Model) : String
+        - screeningService : ScreeningService
+        + details(Long id, Model model) : String
+        + getScreenings(Long id, Long cinemaId, Model model) : String
     }
 
     class "ScreeningController" as SC {
         - screeningService : ScreeningService
-        + index(movieId : Long, cinemaId : Long, model : Model) : String
-        + details(id : Long, model : Model) : String
+        + details(Long id, Model model) : String
     }
 
     class "BookingController" as BC {
         - bookingService : BookingService
         - screeningService : ScreeningService
         - userService : UserService
-        + index(principal : Principal, model : Model) : String
-        + add(screeningId : Long, numberOfSeats : Integer, principal : Principal) : String
-        + delete(id : Long, principal : Principal) : String
+        + index(Principal principal, Model model) : String
+        + add(Long screeningId, int numberOfSeats, Principal principal) : String
+        + delete(Long id, Principal principal) : String
     }
 
     class "HomeController" as HC {
         - screeningService : ScreeningService
-        + index(model : Model) : String
+        + index(int page, Model model) : String
     }
 
-    class "AdminController" as AR {
+    class "AdminController" as AC {
+        - cityService : CityService
+        - addressService : AddressService
         - cinemaService : CinemaService
         - movieService : MovieService
-        - cityService : CityService
         - screeningService : ScreeningService
-        + index(model : Model) : String
+        - bookingService : BookingService
+
+        + index(Model model) : String
+
+        + getCities() : String
+        + addCity() : String
+        + saveCity() : String
+        + editCity() : String
+        + updateCity() : String
+        + deleteCity() : String
+
+        + getAddresses() : String
+        + addAddress() : String
+        + saveAddress() : String
+        + editAddress() : String
+        + updateAddress() : String
+        + deleteAddress() : String
+
+        + getCinemas() : String
+        + addCinema() : String
+        + saveCinema() : String
+        + editCinema() : String
+        + updateCinema() : String
+        + deleteCinema() : String
+
+        + getMovies() : String
+        + addMovie() : String
+        + saveMovie() : String
+        + editMovie() : String
+        + updateMovie() : String
+        + deleteMovie() : String
+
+        + getScreenings() : String
+        + addScreening() : String
+        + saveScreening() : String
+        + editScreening() : String
+        + updateScreening() : String
+        + deleteScreening() : String
+
+        + getBookings() : String
+        + deleteBooking() : String
     }
 
     HC --> SS
@@ -248,43 +310,44 @@ package "Entities"{
     CC --> CinS
 
     CinC --> CinS
-    CinC --> CS
-    CinC --> SS
+    CinC --> MS
 
     MC --> MS
+    MC --> SS
 
     SC --> SS
 
-    BC --> ResaS
+    BC --> BS
     BC --> SS
     BC --> US
 
-    AR --> CinS
-    AR --> MS
-    AR --> CS
-    AR --> SS
+    AC --> CS
+    AC --> AddrS
+    AC --> CinS
+    AC --> MS
+    AC --> SS
+    AC --> BS
 }
 
-    package "View" {
-        class "UserView" as UV
-        class "CinemaView" as CV 
-        class "CityView" as CTV 
-        class "ScreeningView" as SV 
-        class "ReservationView" as RV
-        class "MovieView" as MV 
-        class "AdminView" as AV
-    }
+package "View" {
 
+    class "HomeView" as HV
+    class "UserView" as UV
+    class "CityView" as CTV
+    class "CinemaView" as CV
+    class "MovieView" as MV
+    class "ScreeningView" as SV
+    class "BookingView" as BV
+    class "AdminView" as AV
+
+    HV --> HC
     UV --> UC
+    CTV --> CC
     CV --> CinC
-    CTV -->CC
-    SV -->SC
     MV --> MC
-    RV --> BC
-    AV --> UV
-    AV --> CV
-    AV --> CTV
-    AV --> SV
-    AV --> MV
-    AV --> RV
+    SV --> SC
+    BV --> BC
+    AV --> AC
+}
+
 @enduml
