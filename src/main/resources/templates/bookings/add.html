@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout}">
+
+<head>
+    <title>Réserver une séance</title>
+</head>
+
+<body>
+
+<main layout:fragment="content">
+
+    <div class="container py-4">
+
+        <h1 class="mb-4">Réserver une séance</h1>
+
+        <div th:if="${error}"
+             th:text="${error}"
+             class="alert alert-danger">
+        </div>
+
+        <div class="card mb-4">
+
+            <div class="card-body">
+
+                <h3 th:text="${screening.movie.title}"></h3>
+
+                <p>
+                    Cinéma :
+                    <span th:text="${screening.cinema.name}"></span>
+                </p>
+
+                <p>
+                    Ville :
+                    <span th:text="${screening.cinema.address.city.name}"></span>
+                </p>
+
+                <p>
+                    Date :
+                    <span th:text="${#temporals.format(
+                        screening.dateTime, 'dd/MM/yyyy')}">
+                    </span>
+                </p>
+
+                <p>
+                    Heure :
+                    <span th:text="${#temporals.format(
+                        screening.dateTime, 'HH:mm')}">
+                    </span>
+                </p>
+
+            </div>
+
+        </div>
+
+        <form th:action="@{/bookings/new}"
+              method="post">
+
+            <input type="hidden"
+                   name="screeningId"
+                   th:value="${screening.id}">
+
+            <div class="mb-3">
+
+                <label for="numberOfSeats" class="form-label">
+                    Nombre de places
+                </label>
+
+                <input type="number"
+                       id="numberOfSeats"
+                       name="numberOfSeats"
+                       class="form-control"
+                       min="1"
+                       value="1"
+                       required>
+
+            </div>
+
+            <button type="submit"
+                    class="btn btn-success">
+                Confirmer la réservation
+            </button>
+
+            <a th:href="@{/screenings/{id}(id=${screening.id})}"
+               class="btn btn-secondary">
+                Annuler
+            </a>
+
+        </form>
+
+    </div>
+
+</main>
+
+</body>
+</html>
